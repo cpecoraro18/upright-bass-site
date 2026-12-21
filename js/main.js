@@ -33,17 +33,46 @@
     var wave = root.querySelector(".player__wave");
     var time = root.querySelector(".player__time");
     var label = btn.getAttribute("aria-label").replace(/^Play: /, "");
-    var peaks = (root.getAttribute("data-peaks") || "").split(",").map(Number);
+    var src = (root.getAttribute("data-src") || "").trim();
+    if (!src) { root.hidden = true; return; }  // a slot waiting for its audio file
+    var peaks = (root.getAttribute("data-peaks") || "").split(",").filter(Boolean).map(Number);
     var audio = new Audio();
     audio.preload = "metadata";
-    audio.src = root.getAttribute("data-src");
+    audio.src = src;
 
-    var bars = peaks.map(function (p) {
-      var b = document.createElement("span");
-      b.style.height = Math.max(6, Math.round(Math.sqrt(p) * 100)) + "%";
-      wave.appendChild(b);
-      return b;
-    });
+    var bars = [];
+    function drawBars(list) {
+      wave.textContent = "";
+      bars = list.map(function (p) {
+        var b = document.createElement("span");
+        b.style.height = Math.max(6, Math.round(Math.sqrt(p) * 100)) + "%";
+        wave.appendChild(b);
+        return b;
+      });
+    }
+    if (peaks.length) {
+      drawBars(peaks);
+    } else {
+      // No data-peaks: draw flat bars now, then the real waveform once decoded.
+      drawBars(new Array(100).fill(0.15));
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && window.fetch) {
+        fetch(src).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+          var ctx = new AC();
+          return new Promise(function (ok, bad) { ctx.decodeAudioData(buf, ok, bad); })
+            .then(function (decoded) { if (ctx.close) ctx.close(); return decoded; });
+        }).then(function (decoded) {
+          var data = decoded.getChannelData(0), n = 100, step = Math.floor(data.length / n), out = [], max = 0;
+          for (var i = 0; i < n; i++) {
+            var m = 0;
+            for (var j = i * step; j < (i + 1) * step; j++) { var v = Math.abs(data[j]); if (v > m) m = v; }
+            out.push(m); if (m > max) max = m;
+          }
+          drawBars(out.map(function (v) { return max ? v / max : 0; }));
+          paint();
+        }).catch(function () {});
+      }
+    }
 
     function paint() {
       var d = audio.duration;
