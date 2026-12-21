@@ -10,7 +10,7 @@
     if (ready) {
       el.href = url;
       el.removeAttribute("aria-disabled");
-      el.textContent = cfg.PRICE_LABEL || "Buy for $5";
+      el.textContent = cfg.PRICE_LABEL || "Buy for $9";
     } else {
       el.removeAttribute("href");
       el.setAttribute("aria-disabled", "true");
@@ -124,4 +124,46 @@
   }
 
   document.querySelectorAll(".player").forEach(setupPlayer);
+
+  /* ---------- Example MIDI cards ----------
+     A card gets a play button only once its data-src names an audio render,
+     e.g. data-src="assets/audio/midi/bossa-nova-in-c.mp3". Empty = download only. */
+  function setupGroove(root) {
+    var src = (root.getAttribute("data-src") || "").trim();
+    if (!src) return;
+    var name = root.querySelector(".groove__title").textContent;
+    var audio = new Audio();
+    audio.preload = "none";
+    audio.src = src;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "groove__play";
+    btn.setAttribute("aria-label", "Play: " + name);
+    btn.innerHTML = '<span class="icon-play" aria-hidden="true"></span>';
+    root.insertBefore(btn, root.firstChild);
+    root.classList.add("has-audio");
+
+    function setPlaying(on) {
+      root.classList.toggle("is-playing", on);
+      btn.setAttribute("aria-label", (on ? "Pause: " : "Play: ") + name);
+    }
+    audio.addEventListener("play", function () { setPlaying(true); });
+    audio.addEventListener("pause", function () { setPlaying(false); });
+    audio.addEventListener("ended", function () { audio.currentTime = 0; });
+    audio.addEventListener("error", function () { btn.remove(); root.classList.remove("has-audio"); });
+
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        players.forEach(function (a) { if (a !== audio) a.pause(); });
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+    players.push(audio);
+  }
+
+  document.querySelectorAll(".groove").forEach(setupGroove);
 })();

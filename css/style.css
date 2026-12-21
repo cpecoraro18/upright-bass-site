@@ -1,4 +1,4 @@
-/* Chris Pecoraro Upright Bass: matches the instrument panel.
+/* Upright Bass site: matches the instrument panel.
    Dark #151415, cream text #F4F0E8, cream lines #E8DCC4. No accent colours. */
 
 :root {
@@ -323,4 +323,58 @@ h3 { font-size: 18px; line-height: 1.3; }
   .cta .btn { width: 100%; }
   .faq summary { font-size: 17px; }
   .foot { margin-top: 64px; }
+}
+
+/* ---------- example MIDI ---------- */
+.box__intro { color: var(--muted); max-width: 40em; margin-bottom: 26px; }
+.grooves {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+}
+.groove {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px;
+  padding: 16px 16px 16px 18px;
+  border: 1px solid var(--rule-soft); border-radius: 12px;
+}
+.groove__genre {
+  grid-column: 1; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--faint);
+}
+.groove__title { grid-column: 1; font-size: 17px; }
+.groove__meta { grid-column: 1; font-size: 14px; color: var(--muted); }
+.groove__dl, .groove__play {
+  grid-column: 2; grid-row: 1 / span 3;
+}
+.groove__dl {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; color: var(--text);
+}
+.groove__dl::before {
+  content: ""; width: 7px; height: 7px; margin-top: -3px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg);
+}
+.groove__dl:hover { border-color: var(--line); }
+/* when an audio render is added (data-src), a play button goes in front of the download */
+.groove.has-audio { grid-template-columns: auto 1fr auto; }
+.groove.has-audio .groove__genre, .groove.has-audio .groove__title, .groove.has-audio .groove__meta { grid-column: 2; }
+.groove.has-audio .groove__dl { grid-column: 3; }
+.groove__play {
+  grid-column: 1; width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--line); background: transparent; color: var(--line);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+}
+.groove__play .icon-play { border-left-width: 11px; border-top-width: 7px; border-bottom-width: 7px; margin-left: 3px; }
+.groove__play:hover, .groove.is-playing .groove__play { background: var(--line); color: var(--bg); }
+.groove.is-playing .icon-play {
+  margin-left: 0; width: 12px; height: 13px; border: 0;
+  border-left: 4px solid currentColor; border-right: 4px solid currentColor;
+}
+.groove--all { display: flex; justify-content: center; border-style: dashed; }
+.btn--ghost { background: transparent; color: var(--text); min-height: 44px; font-size: 15px; }
+.btn--ghost:hover { background: var(--line); color: var(--bg); }
+
+@media (max-width: 700px) {
+  .grooves { grid-template-columns: 1fr; gap: 10px; }
+  .groove--all .btn { width: 100%; }
 }
