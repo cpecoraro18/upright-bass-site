@@ -1,14 +1,16 @@
 # upright.chrispecmusic.com
 
-Sales page for the **Chris Pecoraro Upright Bass** (Decent Sampler + SFZ, $5).
+Sales page for the **Upright Bass** (Decent Sampler + SFZ, $9).
 Plain static files for GitHub Pages: no build step. Separate from the main chrispecmusic.com site.
 
 ```
 index.html          the page
 css/style.css       all styling (panel colours: #151415 / #F4F0E8 / #E8DCC4, Archivo)
 js/config.js        BUY_URL: the store link (the only thing to edit when the store is ready)
-js/main.js          Buy buttons + the demo players
+js/main.js          Buy buttons, the demo players, and play buttons on the MIDI cards
 assets/audio/       demo MP3s (trimmed, short fades, ~-17.5 LUFS)
+assets/midi/        example bass-line MIDI in seven styles + a zip of all of them
+tools/make_midi.py  writes assets/midi/ (python tools/make_midi.py, no packages needed)
 assets/img/         screenshot, panel art, bass cutout, logo, og-image.jpg (1200x630), icons
 CNAME               upright.chrispecmusic.com
 .nojekyll           tells GitHub Pages to serve the files as-is
@@ -27,13 +29,13 @@ Open http://localhost:8000. (Use the server, not a double-clicked file, so the a
 Open `js/config.js` and paste the checkout link between the quotes:
 
 ```js
-BUY_URL: "https://....gumroad.com/l/...",   // or the Lemon Squeezy checkout link
+BUY_URL: "https://...",   // the product link from your store
 ```
 
 - Empty (as now): every Buy button says **Coming soon** and is disabled, so nothing links anywhere broken.
-- Set to an `https://` link: every Buy button (header, hero, the $5 box) reads **Buy for $5** and opens that link.
+- Set to an `https://` link: every Buy button (header, hero, the $9 box) reads **Buy for $9** and opens that link.
 
-No Gumroad/Lemon Squeezy embed scripts are on the page yet; a plain link works with both.
+No store embed scripts are on the page; a plain product link works.
 
 ## Publish on GitHub Pages
 
@@ -64,5 +66,11 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   magick new.png -quality 92 assets/img/plugin-screenshot.webp
   ```
   If the size changes, update `width`/`height` on that `<img>` in `index.html`.
-- **Pick the store** (Gumroad or Lemon Squeezy), make the $5 product with the zip, and paste the link into `js/config.js`.
-- Read through the copy once; it's written in your voice ("played and recorded by me").
+- **Set up the store**, make the $9 product with the zip, and paste the link into `js/config.js`.
+- Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
+- **Render audio for the example MIDI (optional, recommended).** Each card under Example MIDI is download-only until it has audio. Render a MIDI file through the bass (dry or lightly mixed), export an MP3 like the other demos, save it as e.g. `assets/audio/midi/bossa-nova-in-c.mp3`, and set that card's `data-src` in `index.html`:
+  ```html
+  <li class="groove" data-src="assets/audio/midi/bossa-nova-in-c.mp3">
+  ```
+  A play button then appears on that card.
+- `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
