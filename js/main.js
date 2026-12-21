@@ -1,0 +1,127 @@
+(function () {
+  "use strict";
+
+  /* ---------- Buy buttons ---------- */
+  var cfg = window.UPRIGHT_CONFIG || {};
+  var url = (cfg.BUY_URL || "").trim();
+  var ready = /^https:\/\/\S+$/.test(url);
+
+  document.querySelectorAll(".buy").forEach(function (el) {
+    if (ready) {
+      el.href = url;
+      el.removeAttribute("aria-disabled");
+      el.textContent = cfg.PRICE_LABEL || "Buy for $5";
+    } else {
+      el.removeAttribute("href");
+      el.setAttribute("aria-disabled", "true");
+      el.textContent = "Coming soon";
+    }
+  });
+
+  /* ---------- Audio players ---------- */
+  var players = [];
+
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60);
+    var r = Math.floor(s % 60);
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function setupPlayer(root) {
+    var btn = root.querySelector(".player__btn");
+    var wave = root.querySelector(".player__wave");
+    var time = root.querySelector(".player__time");
+    var label = btn.getAttribute("aria-label").replace(/^Play: /, "");
+    var peaks = (root.getAttribute("data-peaks") || "").split(",").map(Number);
+    var audio = new Audio();
+    audio.preload = "metadata";
+    audio.src = root.getAttribute("data-src");
+
+    var bars = peaks.map(function (p) {
+      var b = document.createElement("span");
+      b.style.height = Math.max(6, Math.round(Math.sqrt(p) * 100)) + "%";
+      wave.appendChild(b);
+      return b;
+    });
+
+    function paint() {
+      var d = audio.duration;
+      var frac = d ? audio.currentTime / d : 0;
+      var n = Math.round(frac * bars.length);
+      for (var i = 0; i < bars.length; i++) bars[i].classList.toggle("on", i < n);
+      wave.setAttribute("aria-valuenow", Math.round(frac * 100));
+      wave.setAttribute("aria-valuetext", fmt(audio.currentTime) + " of " + fmt(d));
+      time.textContent = (audio.currentTime > 0 ? fmt(audio.currentTime) + " / " : "") + fmt(d);
+    }
+
+    function setPlaying(on) {
+      root.classList.toggle("is-playing", on);
+      btn.setAttribute("aria-label", (on ? "Pause: " : "Play: ") + label);
+    }
+
+    audio.addEventListener("loadedmetadata", paint);
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("play", function () { setPlaying(true); });
+    audio.addEventListener("pause", function () { setPlaying(false); });
+    audio.addEventListener("waiting", function () { root.classList.add("is-loading"); });
+    audio.addEventListener("playing", function () { root.classList.remove("is-loading"); });
+    audio.addEventListener("ended", function () { audio.currentTime = 0; paint(); });
+    audio.addEventListener("error", function () {
+      root.classList.add("is-error");
+      time.textContent = "Couldn't load";
+    });
+
+    function stopOthers() {
+      players.forEach(function (a) { if (a !== audio) a.pause(); });
+    }
+
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        stopOthers();
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    function seekTo(clientX) {
+      var r = wave.getBoundingClientRect();
+      var frac = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+      if (audio.duration) {
+        audio.currentTime = frac * audio.duration;
+        paint();
+      }
+    }
+
+    var dragging = false;
+    wave.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      if (wave.setPointerCapture) wave.setPointerCapture(e.pointerId);
+      seekTo(e.clientX);
+      if (audio.paused) { stopOthers(); var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    wave.addEventListener("pointermove", function (e) { if (dragging) seekTo(e.clientX); });
+    wave.addEventListener("pointerup", function () { dragging = false; });
+    wave.addEventListener("pointercancel", function () { dragging = false; });
+
+    wave.addEventListener("keydown", function (e) {
+      if (!audio.duration) return;
+      var step = 0;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") step = 2;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") step = -2;
+      else if (e.key === "Home") { audio.currentTime = 0; paint(); e.preventDefault(); return; }
+      else if (e.key === " " || e.key === "Enter") { btn.click(); e.preventDefault(); return; }
+      if (step) {
+        audio.currentTime = Math.min(audio.duration, Math.max(0, audio.currentTime + step));
+        paint();
+        e.preventDefault();
+      }
+    });
+
+    players.push(audio);
+  }
+
+  document.querySelectorAll(".player").forEach(setupPlayer);
+})();
