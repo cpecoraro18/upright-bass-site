@@ -1,8 +1,8 @@
 /*
   STORE LINK: the only thing to change when the store is ready.
 
-  Paste the product / checkout URL from your store between the quotes, e.g.
-    BUY_URL: "https://your-store.example/product-link"
+  Paste the Payhip product link between the quotes, e.g.
+    BUY_URL: "https://payhip.com/b/XXXX"
   While it's empty, every Buy button on the page says "Coming soon" and does nothing.
 */
 window.UPRIGHT_CONFIG = {

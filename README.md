@@ -29,7 +29,7 @@ Open http://localhost:8000. (Use the server, not a double-clicked file, so the a
 Open `js/config.js` and paste the checkout link between the quotes:
 
 ```js
-BUY_URL: "https://...",   // the product link from your store
+BUY_URL: "https://payhip.com/b/XXXX",   // the Payhip product link
 ```
 
 - Empty (as now): every Buy button says **Coming soon** and is disabled, so nothing links anywhere broken.
@@ -66,7 +66,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   magick new.png -quality 92 assets/img/plugin-screenshot.webp
   ```
   If the size changes, update `width`/`height` on that `<img>` in `index.html`.
-- **Set up the store**, make the $9 product with the zip, and paste the link into `js/config.js`.
+- **Set up the Payhip product** (free plan), make the $9 product with the zip, and paste the link into `js/config.js`.
 - Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
 - **Render audio for the example MIDI (optional, recommended).** Each card under Example MIDI is download-only until it has audio. Render a MIDI file through the bass (dry or lightly mixed), export an MP3 like the other demos, save it as e.g. `assets/audio/midi/bossa-nova-in-c.mp3`, and set that card's `data-src` in `index.html`:
   ```html
@@ -74,3 +74,18 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   ```
   A play button then appears on that card.
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
+
+## Slots waiting for files
+
+These are already in the page and stay hidden or download-only until their file exists. Drop the file in, set the attribute, done.
+
+| What | File | Where in `index.html` |
+|---|---|---|
+| Mic comparison clip (same 8 bars: DI, dynamic, SDC, all three) | `assets/audio/mic-comparison.mp3` | the `player--compact` in the Mics section: set `data-src` |
+| Audio for each style | `assets/audio/midi/<slug>.mp3` | each `<li class="groove">`: set `data-src` |
+| Specs still unknown | bit depth, sample rate, download size, DAWs tested | the commented lines in the Specs list |
+
+A player without `data-peaks` works out its waveform from the audio, so new clips need no extra step.
+Keep demos under 40 seconds and near the walking line's loudness (about -17.5 LUFS).
+
+Photos (bass with mics for the hero, hands on strings, each mic, the room) and the 75-second video need page changes when they arrive; there are no slots for them yet.

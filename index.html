@@ -49,6 +49,7 @@
       <nav class="top__nav" aria-label="Sections">
         <a href="#demos">Demos</a>
         <a href="#midi">MIDI</a>
+        <a href="#mics">Mics</a>
         <a href="#instrument">Instrument</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -98,109 +99,68 @@
         <div class="players">
           <div class="player" data-src="assets/audio/walking-line.mp3"
                data-peaks="0.62,0.46,0.43,0.18,0.61,0.53,0.29,0.53,0.33,0.96,0.6,0.58,0.53,0.34,0.17,0.31,0.31,0.3,0.75,0.3,0.49,0.39,0.47,0.24,0.25,0.13,0.47,0.78,0.42,0.3,0.14,0.34,0.14,0.26,0.16,0.39,0.41,0.3,0.3,0.16,0.77,0.35,0.35,0.2,0.74,0.91,0.48,0.21,0.18,0.41,0.12,0.29,0.11,0.49,0.24,0.36,0.25,0.45,1.0,0.59,0.27,0.13,0.66,0.28,0.42,0.18,0.64,0.44,0.47,0.48,0.21,0.91,0.33,0.78,0.11,0.36,0.17,0.23,0.14,0.48,0.5,0.27,0.31,0.14,0.13,0.12,0.13,0.12,0.35,0.42,0.27,0.2,0.13,0.09,0.07,0.06,0.05,0.02,0,0">
-            <button class="player__btn" type="button" aria-label="Play: Walking line (dry, no effects)"><span class="icon-play" aria-hidden="true"></span></button>
+            <button class="player__btn" type="button" aria-label="Play: Solo, dry walking line"><span class="icon-play" aria-hidden="true"></span></button>
             <div class="player__body">
               <div class="player__head">
-                <span class="player__title">Walking line <span class="player__sub">(dry, no effects)</span></span>
+                <span class="player__title">Solo, dry <span class="player__sub">(walking line, no effects)</span></span>
                 <span class="player__time">0:23</span>
               </div>
               <div class="player__wave" role="slider" tabindex="0" aria-label="Seek: Walking line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
             </div>
           </div>
         </div>
-        <p class="box__note">Headphones or real speakers recommended. Phone speakers won't show you much of an upright.</p>
-      </div>
-    </section>
-
-    <!-- EXAMPLE MIDI -->
-    <section class="wrap section" id="midi">
-      <div class="box">
-        <h2 class="box__title">Example MIDI</h2>
-        <p class="box__intro">Bass lines in seven styles, free. Drag one onto a track in your DAW, load the bass and press play, or use it as a starting point for your own part.</p>
-        <ul class="grooves">
-          <li class="groove" data-src="">
-            <p class="groove__genre">Jazz</p>
-            <h3 class="groove__title">Walking blues</h3>
-            <p class="groove__meta">F · 168 bpm</p>
-            <a class="groove__dl" href="assets/midi/jazz-walking-blues-in-f.mid" download aria-label="Download MIDI: Jazz, Walking blues">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Jazz</p>
-            <h3 class="groove__title">Ballad</h3>
-            <p class="groove__meta">G minor · 84 bpm</p>
-            <a class="groove__dl" href="assets/midi/jazz-ballad-in-g-minor.mid" download aria-label="Download MIDI: Jazz, Ballad">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Brazilian</p>
-            <h3 class="groove__title">Bossa nova</h3>
-            <p class="groove__meta">C · 132 bpm</p>
-            <a class="groove__dl" href="assets/midi/bossa-nova-in-c.mid" download aria-label="Download MIDI: Brazilian, Bossa nova">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Afro-Cuban</p>
-            <h3 class="groove__title">Tumbao</h3>
-            <p class="groove__meta">C minor · 184 bpm</p>
-            <a class="groove__dl" href="assets/midi/afro-cuban-tumbao-in-c-minor.mid" download aria-label="Download MIDI: Afro-Cuban, Tumbao">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Country</p>
-            <h3 class="groove__title">Two-feel</h3>
-            <p class="groove__meta">G · 116 bpm</p>
-            <a class="groove__dl" href="assets/midi/country-two-feel-in-g.mid" download aria-label="Download MIDI: Country, Two-feel">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Blues</p>
-            <h3 class="groove__title">12-bar shuffle</h3>
-            <p class="groove__meta">E · 128 bpm</p>
-            <a class="groove__dl" href="assets/midi/blues-shuffle-in-e.mid" download aria-label="Download MIDI: Blues, 12-bar shuffle">MIDI</a>
-          </li>
-          <li class="groove" data-src="">
-            <p class="groove__genre">Lo-fi hip-hop</p>
-            <h3 class="groove__title">Laid-back groove</h3>
-            <p class="groove__meta">F · 82 bpm</p>
-            <a class="groove__dl" href="assets/midi/lofi-hip-hop-in-f.mid" download aria-label="Download MIDI: Lo-fi hip-hop, Laid-back groove">MIDI</a>
-          </li>
-          <li class="groove groove--all">
-            <a class="btn btn--ghost" href="assets/midi/upright-bass-example-midi.zip" download>Download all 7 (zip)</a>
-          </li>
-        </ul>
-        <p class="box__note">Standard MIDI files. Every line sits in the bass's playable range.</p>
-      </div>
-    </section>
-
-    <!-- WHAT IT DOES -->
-    <section class="wrap section" id="instrument">
-      <div class="box">
-        <h2 class="box__title">The instrument</h2>
-        <div class="features">
-          <div class="feature">
-            <h3>A real upright</h3>
-            <p>A real upright bass, recorded in the studio, then tuned note by note.</p>
-          </div>
-          <div class="feature">
-            <h3>25 notes, 3 layers, 3 round robins</h3>
-            <p>Sampled from E1 to E3 and playable from C1 to A3. Three dynamic layers and three round robins per note, so repeated notes don't sound robotic.</p>
-          </div>
-          <div class="feature">
-            <h3>Three sources to blend</h3>
-            <p>A dynamic mic, a small-diaphragm condenser (SDC) and the DI, each on its own knob.</p>
-          </div>
-          <div class="feature">
-            <h3>Example MIDI in seven styles</h3>
-            <p>Jazz, bossa nova, tumbao, country, blues and lo-fi lines, free to <a href="#midi">download</a>. Drop one in your DAW and you're playing.</p>
-          </div>
-          <div class="feature feature--wide">
-            <h3>Shape it</h3>
-            <ul class="tags">
-              <li>Envelope: attack, decay, sustain, release</li>
-              <li>3-band EQ</li>
-              <li>Tone (also on the mod wheel)</li>
-              <li>Reverb</li>
-              <li>Volume</li>
-              <li>Open or stopped A, D, G</li>
-            </ul>
-          </div>
+        <div class="bystyle" id="midi">
+          <h3 class="bystyle__title">By style, with the MIDI</h3>
+          <p class="box__intro">Seven bass lines, free to download. Drag one onto a track in your DAW, load the bass and press play, or use it as a starting point for your own part.</p>
+          <ul class="grooves">
+            <li class="groove" data-src="">
+              <p class="groove__genre">Jazz</p>
+              <h3 class="groove__title">Walking blues</h3>
+              <p class="groove__meta">F · 168 bpm</p>
+              <a class="groove__dl" href="assets/midi/jazz-walking-blues-in-f.mid" download aria-label="Download MIDI: Jazz, Walking blues">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Jazz</p>
+              <h3 class="groove__title">Ballad</h3>
+              <p class="groove__meta">G minor · 84 bpm</p>
+              <a class="groove__dl" href="assets/midi/jazz-ballad-in-g-minor.mid" download aria-label="Download MIDI: Jazz, Ballad">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Brazilian</p>
+              <h3 class="groove__title">Bossa nova</h3>
+              <p class="groove__meta">C · 132 bpm</p>
+              <a class="groove__dl" href="assets/midi/bossa-nova-in-c.mid" download aria-label="Download MIDI: Brazilian, Bossa nova">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Afro-Cuban</p>
+              <h3 class="groove__title">Tumbao</h3>
+              <p class="groove__meta">C minor · 184 bpm</p>
+              <a class="groove__dl" href="assets/midi/afro-cuban-tumbao-in-c-minor.mid" download aria-label="Download MIDI: Afro-Cuban, Tumbao">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Country</p>
+              <h3 class="groove__title">Two-feel</h3>
+              <p class="groove__meta">G · 116 bpm</p>
+              <a class="groove__dl" href="assets/midi/country-two-feel-in-g.mid" download aria-label="Download MIDI: Country, Two-feel">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Blues</p>
+              <h3 class="groove__title">12-bar shuffle</h3>
+              <p class="groove__meta">E · 128 bpm</p>
+              <a class="groove__dl" href="assets/midi/blues-shuffle-in-e.mid" download aria-label="Download MIDI: Blues, 12-bar shuffle">MIDI</a>
+            </li>
+            <li class="groove" data-src="">
+              <p class="groove__genre">Lo-fi hip-hop</p>
+              <h3 class="groove__title">Laid-back groove</h3>
+              <p class="groove__meta">F · 82 bpm</p>
+              <a class="groove__dl" href="assets/midi/lofi-hip-hop-in-f.mid" download aria-label="Download MIDI: Lo-fi hip-hop, Laid-back groove">MIDI</a>
+            </li>
+            <li class="groove groove--all">
+              <a class="btn btn--ghost" href="assets/midi/upright-bass-example-midi.zip" download>Download all 7 (zip)</a>
+            </li>
+          </ul>
         </div>
+        <p class="box__note">Headphones or real speakers recommended. Phone speakers won't show you much of an upright. The MIDI files are standard MIDI and stay in the bass's playable range.</p>
       </div>
     </section>
 
@@ -232,6 +192,69 @@
               </div>
             </dl>
             <p class="mics__outro">Use one, or blend all three.</p>
+            <!-- Mic comparison clip: stays hidden until data-src names the file (see README). -->
+            <div class="player player--compact" data-src="">
+              <button class="player__btn" type="button" aria-label="Play: Mic comparison"><span class="icon-play" aria-hidden="true"></span></button>
+              <div class="player__body">
+                <div class="player__head">
+                  <span class="player__title">Hear the difference <span class="player__sub">(DI, dynamic, SDC, then all three)</span></span>
+                  <span class="player__time"></span>
+                </div>
+                <div class="player__wave" role="slider" tabindex="0" aria-label="Seek: Mic comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT IT DOES -->
+    <section class="wrap section" id="instrument">
+      <div class="box">
+        <h2 class="box__title">The instrument</h2>
+        <div class="features">
+          <div class="feature">
+            <h3>A real upright</h3>
+            <p>A real upright bass, recorded in the studio, then tuned note by note.</p>
+          </div>
+          <div class="feature">
+            <h3>25 notes, 3 layers, 3 round robins</h3>
+            <p>Sampled from E1 to E3 and playable from C1 to A3. Three dynamic layers and three round robins per note, so repeated notes don't sound robotic.</p>
+          </div>
+          <div class="feature">
+            <h3>Three sources to blend</h3>
+            <p>A dynamic mic, a small-diaphragm condenser (SDC) and the DI, each on its own knob.</p>
+          </div>
+          <div class="feature">
+            <h3>Example MIDI in seven styles</h3>
+            <p>Jazz, bossa nova, tumbao, country, blues and lo-fi lines, free to <a href="#midi">download</a> next to their demos. Drop one in your DAW and you're playing.</p>
+          </div>
+          <div class="feature feature--wide">
+            <h3>Shape it</h3>
+            <ul class="tags">
+              <li>Envelope: attack, decay, sustain, release</li>
+              <li>3-band EQ</li>
+              <li>Tone (also on the mod wheel)</li>
+              <li>Reverb</li>
+              <li>Volume</li>
+              <li>Open or stopped A, D, G</li>
+            </ul>
+          </div>
+          <div class="feature feature--wide">
+            <h3>Specs</h3>
+            <dl class="specs">
+              <div><dt>Range</dt><dd>Sampled E1 to E3, plays C1 to A3</dd></div>
+              <div><dt>Dynamic layers</dt><dd>3</dd></div>
+              <div><dt>Round robins</dt><dd>3 per note</dd></div>
+              <div><dt>Sources</dt><dd>Dynamic, SDC, DI</dd></div>
+              <div><dt>Samples</dt><dd>FLAC</dd></div>
+              <div><dt>Formats</dt><dd>Decent Sampler, SFZ</dd></div>
+              <!-- To add once known (see README):
+              <div><dt>Bit depth / sample rate</dt><dd>__-bit / __ kHz</dd></div>
+              <div><dt>Download size</dt><dd>___ MB</dd></div>
+              <div><dt>Tested in</dt><dd>___</dd></div>
+              -->
+            </dl>
           </div>
         </div>
       </div>
@@ -264,15 +287,6 @@
       </div>
     </section>
 
-    <!-- BUY AGAIN -->
-    <section class="wrap section">
-      <div class="cta">
-        <p class="cta__price">$9</p>
-        <p class="cta__text">Upright Bass<br><span>Decent Sampler + SFZ · instant download</span></p>
-        <a class="btn buy" aria-disabled="true">Coming soon</a>
-      </div>
-    </section>
-
     <!-- FAQ -->
     <section class="wrap section" id="faq">
       <div class="box">
@@ -299,6 +313,15 @@
             <p>Yes. Use it royalty-free in your own music, including commercial releases. Just don't resell or redistribute the samples themselves.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <!-- BUY AGAIN -->
+    <section class="wrap section">
+      <div class="cta">
+        <p class="cta__price">$9</p>
+        <p class="cta__text">Upright Bass<br><span>Decent Sampler + SFZ · instant download</span></p>
+        <a class="btn buy" aria-disabled="true">Coming soon</a>
       </div>
     </section>
   </main>
