@@ -60,7 +60,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
 ## Still to do (Chris)
 
 - **License wording is a DRAFT.** The FAQ currently says: use it royalty-free in your own music, including commercial releases; don't resell or redistribute the samples. Confirm or change it in `index.html` (FAQ, "Can I use it on my releases?").
-- **Four-mic setup (Dec 2026).** The page now describes four mics (LDC, two SDCs, dynamic; no DI). The mic spots on the Mics picture are approximate: move the numbered dots in `index.html` (percent positions) if the placement changes. The walking-line demo, the plugin screenshot and `assets/img/mics-panel.*` (no longer used) still come from the old three-source recording.
+- **Four-mic setup (Dec 2026).** The page now describes four mics (LDC, two SDCs, dynamic; no DI) and 4 dynamic layers with 5 round robins per note. The mic spots on the Mics picture are approximate: move the numbered dots in `index.html` (percent positions) if the placement changes. The walking-line demo, the plugin screenshot and `assets/img/mics-panel.*` (no longer used) still come from the old three-source recording.
 - **Re-shoot the plugin screenshot.** `assets/img/plugin-screenshot.(webp|png)` was taken with slightly older art and doesn't show the new **Strings** toggle. Take a fresh Decent Sampler screenshot of just the plugin (no window title bar) at about 1240 px wide, then:
   ```
   magick new.png -strip assets/img/plugin-screenshot.png
