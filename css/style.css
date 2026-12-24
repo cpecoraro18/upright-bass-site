@@ -398,3 +398,24 @@ h3 { font-size: 18px; line-height: 1.3; }
   .specs { grid-template-columns: 1fr 1fr; }
   .bystyle { margin-top: 26px; padding-top: 22px; }
 }
+
+/* ---------- four-mic map (bass cutout + numbered spots) ---------- */
+.micmap { position: relative; width: 190px; margin: 28px auto 24px; }
+.micmap img { width: 100%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5)); }
+.micmap__dot {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--bg); border: 1.5px solid var(--line); color: var(--text);
+  font-size: 13px; font-weight: 700; line-height: 1;
+  box-shadow: 0 0 0 4px rgba(21, 20, 21, 0.45);
+}
+.mics__list--numbered dt b {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px;
+  border: 1.5px solid var(--line); border-radius: 50%;
+  font-size: 12px; font-weight: 700; vertical-align: 2px;
+}
+.box--mics .mics__art { align-items: center; justify-content: center; }
+@media (max-width: 700px) {
+  .micmap { width: 150px; margin: 30px auto 10px; }
+}

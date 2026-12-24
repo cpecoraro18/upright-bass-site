@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Upright Bass: a sampled upright for Decent Sampler &amp; SFZ</title>
-  <meta name="description" content="A real upright bass, sampled note by note. Blend a dynamic mic, a small-diaphragm condenser and the DI. For the free Decent Sampler plugin, plus an SFZ version, with free example MIDI in seven styles. $9, instant download.">
+  <meta name="description" content="A real upright bass, sampled note by note. Blend four mics: a large-diaphragm condenser, two small-diaphragm condensers and a dynamic. For the free Decent Sampler plugin, plus an SFZ version, with free example MIDI in seven styles. $9, instant download.">
   <link rel="canonical" href="https://upright.chrispecmusic.com/">
   <meta name="theme-color" content="#151415">
 
@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://upright.chrispecmusic.com/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Upright Bass: an upright bass with the dynamic, SDC and DI positions marked.">
+  <meta property="og:image:alt" content="Upright Bass: an upright bass beside the title, for Decent Sampler and any SFZ player, $9.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Upright Bass: sampled upright for Decent Sampler &amp; SFZ">
   <meta name="twitter:description" content="A real upright bass, sampled note by note. For Decent Sampler and any SFZ player. $9, instant download.">
@@ -71,7 +71,7 @@
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__lead">Sample instrument · </span>Decent Sampler + SFZ</p>
           <h1>Upright Bass</h1>
-          <p class="lede">A real upright, sampled note by note. Blend two mics and the DI, shape the tone in the panel, and start from example MIDI in seven styles.</p>
+          <p class="lede">A real upright, sampled note by note. Blend four mics, shape the tone in the panel, and start from example MIDI in seven styles.</p>
           <div class="buyrow">
             <a class="btn buy" aria-disabled="true">Coming soon</a>
             <p class="buyrow__note"><strong>$9</strong> · instant download</p>
@@ -170,34 +170,45 @@
         <h2 class="box__title">Mics</h2>
         <div class="mics">
           <div class="mics__art">
-            <picture>
-              <source srcset="assets/img/mics-panel.webp" type="image/webp">
-              <img src="assets/img/mics-panel.jpg" alt="The upright bass from the panel, with the SDC at the fingerboard, the dynamic at the bridge and the DI pickup marked." width="470" height="660" loading="lazy">
-            </picture>
+            <div class="micmap">
+              <picture>
+                <source srcset="assets/img/bass.webp" type="image/webp">
+                <img src="assets/img/bass.png" alt="An upright bass with four numbered mic positions: the upper neck, the end of the fingerboard, the bridge and f-hole, and the bridge." width="429" height="1400" loading="lazy">
+              </picture>
+              <!-- Approximate spots; move them if the placement changes (percent of the bass picture). -->
+              <span class="micmap__dot" style="left:58%;top:29%" aria-hidden="true">1</span>
+              <span class="micmap__dot" style="left:67%;top:58%" aria-hidden="true">2</span>
+              <span class="micmap__dot" style="left:42%;top:70%" aria-hidden="true">3</span>
+              <span class="micmap__dot" style="left:73%;top:68%" aria-hidden="true">4</span>
+            </div>
           </div>
           <div class="mics__copy">
-            <p class="mics__intro">The panel shows where each mic sits on the bass, so you know what you're turning up.</p>
-            <dl class="mics__list">
+            <p class="mics__intro">Four mics, each on its own knob, each hearing a different part of the bass.</p>
+            <dl class="mics__list mics__list--numbered">
               <div>
-                <dt>SDC <span>fingerboard</span></dt>
-                <dd>A small-diaphragm condenser at the fingerboard.</dd>
+                <dt><b>1</b> SDC <span>upper neck</span></dt>
+                <dd>A small-diaphragm condenser up the neck, for the left hand and string detail.</dd>
               </div>
               <div>
-                <dt>Dynamic <span>bridge</span></dt>
-                <dd>A dynamic mic at the bridge.</dd>
+                <dt><b>2</b> SDC <span>end of the fingerboard</span></dt>
+                <dd>A small-diaphragm condenser where the strings are plucked, for attack.</dd>
               </div>
               <div>
-                <dt>DI <span>pickup</span></dt>
-                <dd>Straight from the bass's pickup.</dd>
+                <dt><b>3</b> LDC <span>bridge and f-hole</span></dt>
+                <dd>A large-diaphragm condenser in front of the body: the main, round sound.</dd>
+              </div>
+              <div>
+                <dt><b>4</b> Dynamic <span>bridge</span></dt>
+                <dd>A dynamic mic close to the bridge, for punch.</dd>
               </div>
             </dl>
-            <p class="mics__outro">Use one, or blend all three.</p>
+            <p class="mics__outro">Use one, or blend all four.</p>
             <!-- Mic comparison clip: stays hidden until data-src names the file (see README). -->
             <div class="player player--compact" data-src="">
               <button class="player__btn" type="button" aria-label="Play: Mic comparison"><span class="icon-play" aria-hidden="true"></span></button>
               <div class="player__body">
                 <div class="player__head">
-                  <span class="player__title">Hear the difference <span class="player__sub">(DI, dynamic, SDC, then all three)</span></span>
+                  <span class="player__title">Hear the difference <span class="player__sub">(each mic alone, then all four)</span></span>
                   <span class="player__time"></span>
                 </div>
                 <div class="player__wave" role="slider" tabindex="0" aria-label="Seek: Mic comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
@@ -222,8 +233,8 @@
             <p>Sampled from E1 to E3 and playable from C1 to A3. Three dynamic layers and three round robins per note, so repeated notes don't sound robotic.</p>
           </div>
           <div class="feature">
-            <h3>Three sources to blend</h3>
-            <p>A dynamic mic, a small-diaphragm condenser (SDC) and the DI, each on its own knob.</p>
+            <h3>Four mics to blend</h3>
+            <p>A large-diaphragm condenser (LDC), two small-diaphragm condensers (SDC) and a dynamic, each on its own knob.</p>
           </div>
           <div class="feature">
             <h3>Example MIDI in seven styles</h3>
@@ -246,7 +257,7 @@
               <div><dt>Range</dt><dd>Sampled E1 to E3, plays C1 to A3</dd></div>
               <div><dt>Dynamic layers</dt><dd>3</dd></div>
               <div><dt>Round robins</dt><dd>3 per note</dd></div>
-              <div><dt>Sources</dt><dd>Dynamic, SDC, DI</dd></div>
+              <div><dt>Mics</dt><dd>LDC, 2 × SDC, dynamic</dd></div>
               <div><dt>Samples</dt><dd>FLAC</dd></div>
               <div><dt>Formats</dt><dd>Decent Sampler, SFZ</dd></div>
               <!-- To add once known (see README):
