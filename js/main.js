@@ -20,6 +20,8 @@
 
   /* ---------- Audio players ---------- */
   var players = [];
+  var audioOn = cfg.SHOW_AUDIO !== false;
+  if (!audioOn) document.documentElement.classList.add("no-audio");
 
   function fmt(s) {
     if (!isFinite(s) || s < 0) s = 0;
@@ -34,7 +36,7 @@
     var time = root.querySelector(".player__time");
     var label = btn.getAttribute("aria-label").replace(/^Play: /, "");
     var src = (root.getAttribute("data-src") || "").trim();
-    if (!src) { root.hidden = true; return; }  // a slot waiting for its audio file
+    if (!src || !audioOn) { root.hidden = true; return; }  // no file yet, or audio switched off
     var peaks = (root.getAttribute("data-peaks") || "").split(",").filter(Boolean).map(Number);
     var audio = new Audio();
     audio.preload = "metadata";
@@ -159,7 +161,7 @@
      e.g. data-src="assets/audio/midi/bossa-nova-in-c.mp3". Empty = download only. */
   function setupGroove(root) {
     var src = (root.getAttribute("data-src") || "").trim();
-    if (!src) return;
+    if (!src || !audioOn) return;
     var name = root.querySelector(".groove__title").textContent;
     var audio = new Audio();
     audio.preload = "none";

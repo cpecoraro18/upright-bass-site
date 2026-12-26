@@ -398,3 +398,7 @@ h3 { font-size: 18px; line-height: 1.3; }
   .specs { grid-template-columns: 1fr 1fr; }
   .bystyle { margin-top: 26px; padding-top: 22px; }
 }
+
+/* audio switched off in js/config.js (SHOW_AUDIO: false) */
+.no-audio .players, .no-audio .audio-only { display: none; }
+.no-audio .bystyle { margin-top: 0; padding-top: 0; border-top: 0; }
