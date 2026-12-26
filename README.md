@@ -68,11 +68,11 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   If the size changes, update `width`/`height` on that `<img>` in `index.html`.
 - **Set up the Payhip product** (free plan), make the $9 product with the zip, and paste the link into `js/config.js`.
 - Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
-- **Render audio for the example MIDI (optional, recommended).** Each card under Example MIDI is download-only until it has audio. Render a MIDI file through the bass (dry or lightly mixed), export an MP3 like the other demos, save it as e.g. `assets/audio/midi/bossa-nova-in-c.mp3`, and set that card's `data-src` in `index.html`:
-  ```html
-  <li class="groove" data-src="assets/audio/midi/bossa-nova-in-c.mp3">
+- **Example MIDI audio** lives in `assets/audio/midi/<slug>.mp3`, one per MIDI file, rendered from the instrument's SFZ with its default knob settings by `tools/render_demos.py`. To re-render after changing the MIDI or the samples:
   ```
-  A play button then appears on that card.
+  python tools/render_demos.py "path/to/Chris Pecoraro Upright Bass.sfz" renders
+  ```
+  then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (ffmpeg `loudnorm` to measure, `volume` + `alimiter`, a 0.4 s fade out). Each card's `data-src` points at its MP3; an empty `data-src` makes the card download-only.
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
 
 ## Slots waiting for files
@@ -82,7 +82,6 @@ These are already in the page and stay hidden or download-only until their file 
 | What | File | Where in `index.html` |
 |---|---|---|
 | Mic comparison clip (same 8 bars: DI, dynamic, SDC, all three) | `assets/audio/mic-comparison.mp3` | the `player--compact` in the Mics section: set `data-src` |
-| Audio for each style | `assets/audio/midi/<slug>.mp3` | each `<li class="groove">`: set `data-src` |
 | Specs still unknown | bit depth, sample rate, download size, DAWs tested | the commented lines in the Specs list |
 
 A player without `data-peaks` works out its waveform from the audio, so new clips need no extra step.
