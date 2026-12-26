@@ -72,7 +72,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   ```
   python tools/render_demos.py "path/to/Chris Pecoraro Upright Bass.sfz" renders
   ```
-  then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (ffmpeg `loudnorm` to measure, `volume` + `alimiter`, a 0.4 s fade out). Each card's `data-src` points at its MP3; an empty `data-src` makes the card download-only.
+  then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (ffmpeg `loudnorm` to measure, `volume` + `alimiter`, a 0.4 s fade out). Each card's `data-src` points at its MP3. All audio is off until the re-recording (see below).
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
 
 ## Slots waiting for files
@@ -88,3 +88,9 @@ A player without `data-peaks` works out its waveform from the audio, so new clip
 Keep demos under 40 seconds and near the walking line's loudness (about -17.5 LUFS).
 
 Photos (bass with mics for the hero, hands on strings, each mic, the room) and the 75-second video need page changes when they arrive; there are no slots for them yet.
+
+## Audio is switched off (Dec 2026)
+
+Every player (the walking line, the mic comparison and the seven style play buttons) is hidden until the bass is re-recorded: `SHOW_AUDIO: false` in `js/config.js`. The MP3s stay in `assets/audio/`. To turn audio back on after re-rendering:
+1. `SHOW_AUDIO: true` in `js/config.js`.
+2. In `index.html`, rename the first box title back to "Demos", put `<a href="#demos">Demos</a>` back in the nav, and say the lines can be heard in the "By style" intro.
