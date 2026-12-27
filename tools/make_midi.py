@@ -202,6 +202,27 @@ def lofi():
     return notes
 
 
+def walking_demo():
+    """The page's solo demo: 12-bar blues in Bb, starting quiet and building."""
+    bars = [
+        "Bb1 D2 F2 Ab2", "Eb2 G2 Bb1 B1", "C2 D2 F2 E2", "F2 D2 Bb1 Ab1",
+        "G1 Bb1 Eb2 E1", "F1 G1 Ab1 A1", "Bb1 F1 G1 Ab1", "A1 C2 G1 Gb1",
+        "F1 A1 C2 Eb2", "F2 Eb2 C2 A1", "Bb1 G1 C2 F1", "Bb1 Ab1 G1 F#1",
+    ]
+    notes = []
+    for b, bar in enumerate(bars):
+        base = 48 + b * 5  # soft at the top, full by the last bars
+        for i, name in enumerate(bar.split()):
+            accent = 8 if i in (0, 2) else 0
+            notes.append((b * 4 + i, 0.92, n(name), min(118, base + accent)))
+    notes.append((48, 3.5, n("G1"), 104))
+    notes.append((52, 3.5, n("Bb1"), 92))
+    return notes
+
+
+# Not a download: the MIDI behind the page's "Solo, dry" walking-line demo.
+DEMO = ("walking-line", "Walking line demo, blues in Bb", 132, walking_demo, True)
+
 LINES = [
     # file slug, title, bpm, generator, swing eighths
     ("jazz-walking-blues-in-f", "Jazz: walking blues in F", 168, jazz_walking, True),
@@ -229,6 +250,12 @@ def main():
         path = os.path.join(out_dir, f"{slug}.mid")
         write_midi(path, title, bpm, notes)
         print(f"{path}  {bpm} bpm  notes {lo}-{hi}  {len(notes)} events")
+
+    slug, title, bpm, gen, swung = DEMO
+    notes = human(random.Random(slug), [(swing(s), l, p, v) for s, l, p, v in gen()])
+    path = os.path.join(os.path.dirname(__file__), f"{slug}.mid")
+    write_midi(path, title, bpm, notes)
+    print(path)
 
     zip_path = os.path.join(out_dir, "upright-bass-example-midi.zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
