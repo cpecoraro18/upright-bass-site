@@ -108,7 +108,7 @@ SETTINGS = {  # all four mics up for every demo, small balance changes, at most 
     "afro-cuban-tumbao-in-c-minor": {"Dynamic": 60, "LDC": 55, "SDC Attack": 55, "SDC Neck": 45},
     "country-two-feel-in-g": {"Dynamic": 55, "LDC": 55, "SDC Attack": 60, "SDC Neck": 45, "High": 1},
     "blues-shuffle-in-e": {"Dynamic": 60, "LDC": 60, "SDC Attack": 50, "SDC Neck": 45, "Mid": 1},
-    "lofi-hip-hop-in-f": {"Dynamic": 55, "LDC": 60, "SDC Attack": 40, "SDC Neck": 50, "High": -2},
+    "lofi-hip-hop-in-f": {},
 }
 
 
