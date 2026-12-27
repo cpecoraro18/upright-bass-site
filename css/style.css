@@ -429,3 +429,7 @@ h3 { font-size: 18px; line-height: 1.3; }
 /* audio switched off in js/config.js (SHOW_AUDIO: false) */
 .no-audio .players, .no-audio .audio-only { display: none; }
 .no-audio .bystyle { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------- demo video ---------- */
+.video { border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--rule); background: #000; aspect-ratio: 16 / 9; }
+.video video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
