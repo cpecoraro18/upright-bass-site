@@ -198,3 +198,6 @@
 
   document.querySelectorAll(".groove").forEach(setupGroove);
 })();
+
+// The demo video is mixed a little louder than the audio demos (about -14 vs -17.5 LUFS).
+document.querySelectorAll(".video video").forEach(function (v) { v.volume = 0.67; });

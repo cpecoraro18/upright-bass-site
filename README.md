@@ -83,7 +83,9 @@ These are already in the page and stay hidden or download-only until their file 
 A player without `data-peaks` works out its waveform from the audio, so new clips need no extra step.
 Keep demos under 40 seconds and near the walking line's loudness (about -17.5 LUFS).
 
-Photos (bass with mics for the hero, hands on strings, each mic, the room) and the 75-second video need page changes when they arrive; there are no slots for them yet.
+Photos (bass with mics for the hero, hands on strings, each mic, the room) need page changes when they arrive; there are no slots for them yet.
+
+The demo video is `assets/video/upright-bass-demo.mp4` (1920x1080 H.264/AAC with faststart, about 5.7 MB) and its poster `assets/video/upright-bass-demo-poster.jpg`, in the Video section above the demos. It loads only when played (`preload="none"`), never autoplays, and starts at 67 % volume (set in `js/main.js`) because it is mixed louder than the audio demos. To replace it, overwrite those two files.
 
 ## Audio switch
 
