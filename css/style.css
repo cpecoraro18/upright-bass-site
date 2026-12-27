@@ -400,8 +400,13 @@ h3 { font-size: 18px; line-height: 1.3; }
 }
 
 /* ---------- four-mic map (bass cutout + numbered spots) ---------- */
-.micmap { position: relative; width: 190px; margin: 28px auto 24px; }
-.micmap img { width: 100%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5)); }
+.micmap { position: relative; width: 300px; max-width: 100%; margin: 28px auto 24px; }
+.micmap img { width: 56.67%; margin-left: 21.67%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5)); }
+.micmap__mics { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.micmap__mics .mic { stroke: var(--line); stroke-width: 1.2; }
+.micmap__mics .grille { stroke: rgba(232, 220, 196, 0.55); stroke-width: 1; }
+.micmap__mics .mount { stroke: rgba(232, 220, 196, 0.5); stroke-width: 1.2; }
+.micmap__mics .aim { stroke: rgba(232, 220, 196, 0.55); stroke-width: 1.2; stroke-dasharray: 3 4; }
 .micmap__dot {
   position: absolute; transform: translate(-50%, -50%);
   width: 28px; height: 28px; border-radius: 50%;
@@ -417,7 +422,7 @@ h3 { font-size: 18px; line-height: 1.3; }
 }
 .box--mics .mics__art { align-items: center; justify-content: center; }
 @media (max-width: 700px) {
-  .micmap { width: 150px; margin: 30px auto 10px; }
+  .micmap { width: 250px; margin: 30px auto 10px; }
 }
 
 /* audio switched off in js/config.js (SHOW_AUDIO: false) */
