@@ -85,7 +85,7 @@ Keep demos under 40 seconds and near the walking line's loudness (about -17.5 LU
 
 Photos (bass with mics for the hero, hands on strings, each mic, the room) need page changes when they arrive; there are no slots for them yet.
 
-The demo video is `assets/video/upright-bass-demo.mp4` (1920x1080 H.264/AAC with faststart, about 5.7 MB) and its poster `assets/video/upright-bass-demo-poster.jpg`, in the Video section above the demos. It loads only when played (`preload="none"`), never autoplays, and starts at 67 % volume (set in `js/main.js`) because it is mixed louder than the audio demos. To replace it, overwrite those two files.
+The demo video is `assets/video/upright-bass-demo-v4.mp4` (1920x1080 H.264/AAC with faststart, about 7.2 MB) and its poster `assets/video/upright-bass-demo-poster.jpg`, in the Video section above the demos. It loads only when played (`preload="none"`), never autoplays, and starts at 67 % volume (set in `js/main.js`) because it is mixed louder than the audio demos. To replace it, give the new video a new file name and update `index.html`, so browsers do not keep playing a cached copy. Encode its audio with libfdk_aac at 320 kbps: ffmpeg's built-in AAC encoder adds audible-range noise on this bass.
 
 ## Audio switch
 
