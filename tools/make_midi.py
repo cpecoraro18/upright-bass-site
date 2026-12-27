@@ -240,24 +240,14 @@ def blues_shuffle():
 
 
 def lofi():
-    """Lo-fi hip-hop: lazy, swung sixteenths, room left for the drums."""
-    chords = [("F1", "C2"), ("E1", "B1"), ("D2", "A1"), ("C2", "G1")]
-    roots = [n(c[0]) for c in chords]
+    """Lo-fi hip-hop in F: long, low notes walking down Bbmaj7, Am7, Gm7, Fmaj7, room for the drums."""
+    prog = [("Bb1", "F2"), ("A1", "E2"), ("G1", "D2"), ("F1", "C2")]
     notes = []
-    sw = 0.06  # sixteenth swing, in beats
     for b in range(8):
-        root, fifth = chords[b % 4]
-        nxt = roots[(b + 1) % 4]
+        root, fifth = prog[b % 4]
         t = b * 4
-        notes += [
-            (t, 1.2, n(root), 90),
-            (t + 1.75 + sw, 0.22, n(root), 58),
-            (t + 2.5, 0.7, n(fifth), 78),
-            (t + 3.5, 0.4, nxt - 1 if b % 2 else nxt + 1, 70),
-        ]
-        if b % 4 == 3:
-            notes.append((t + 3.25 + sw, 0.2, n(root), 55))
-    notes.append((32, 3, n("F1"), 88))
+        notes += [(t, 2.9, n(root), 86), (t + 3.5, 0.45, n(fifth), 70)]
+    notes.append((32, 3.5, n("Bb1"), 82))
     return notes
 
 
@@ -288,7 +278,7 @@ LINES = [
     ("afro-cuban-tumbao-in-c-minor", "Afro-Cuban tumbao in C minor", 184, tumbao, False, dict(accent_24=False)),
     ("country-two-feel-in-g", "Country two-feel in G", 116, country, False, dict(accent_24=False)),
     ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False, dict()),
-    ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False, dict(accent_24=False)),
+    ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False, dict(accent_24=False, seed="lofi-a-long-notes")),  # the take Chris picked
 ]
 
 
@@ -296,7 +286,8 @@ def main():
     out_dir = os.path.join(os.path.dirname(__file__), "..", "assets", "midi")
     os.makedirs(out_dir, exist_ok=True)
     for slug, title, bpm, gen, swung, feel in LINES:
-        rng = random.Random(slug)  # same "human" feel every run
+        feel = dict(feel)
+        rng = random.Random(feel.pop("seed", slug))  # same "human" feel every run
         notes = gen()
         if swung:
             notes = [(swing(s), l, p, v) for s, l, p, v in notes]
