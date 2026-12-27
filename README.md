@@ -68,7 +68,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   ```
   python tools/render_demos.py "path/to/Upright Bass 2/Upright Bass.sfz" renders
   ```
-  It also renders `tools/walking-line.mid` (made by `tools/make_midi.py`) to `walking-line.wav` for the Solo, dry player. Then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (two-pass ffmpeg `loudnorm`, linear, true peak -1.5 dB, a 1.5 s fade out). Each card's `data-src` points at its MP3; the walking line is `assets/audio/walking-line.mp3`.
+  It also renders `tools/walking-line.mid` to `walking-line.wav` for the Solo, dry player. That file is the exact walking-line take Chris picked in Dec 2026, so `tools/make_midi.py` leaves it alone; `make_midi.py` writes the seven downloads, each run through `loosen()` (slow timing drift, 12 ms behind the beat, smooth phrase-shaped velocities, varied lengths, ghost notes on the jazz lines) with settings per style in `LINES`. The demos are rendered from the build with the smoother velocity curve (Upright Bass 4 in Dec 2026); the renderer follows `amp_velcurve_N`, per-region `amp_veltrack` and any EQ band that isn't at 0 dB. Then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (two-pass ffmpeg `loudnorm`, linear, true peak -1.5 dB, a 1.5 s fade out). Each card's `data-src` points at its MP3; the walking line is `assets/audio/walking-line.mp3`.
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
 
 ## Slots waiting for files
