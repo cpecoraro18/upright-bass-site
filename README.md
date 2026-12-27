@@ -60,19 +60,15 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
 ## Still to do (Chris)
 
 - **License wording is a DRAFT.** The FAQ currently says: use it royalty-free in your own music, including commercial releases; don't resell or redistribute the samples. Confirm or change it in `index.html` (FAQ, "Can I use it on my releases?").
-- **Re-shoot the plugin screenshot.** `assets/img/plugin-screenshot.(webp|png)` was taken with slightly older art and doesn't show the new **Strings** toggle. Take a fresh Decent Sampler screenshot of just the plugin (no window title bar) at about 1240 px wide, then:
-  ```
-  magick new.png -strip assets/img/plugin-screenshot.png
-  magick new.png -quality 92 assets/img/plugin-screenshot.webp
-  ```
-  If the size changes, update `width`/`height` on that `<img>` in `index.html`.
+- **Four-mic version (Dec 2026).** The page describes the finished four-mic instrument (Upright Bass 2): LDC, SDC Attack, SDC Neck and dynamic; 28 notes sampled E1 to G3, playable C1 to C4; 4 dynamic layers; up to 5 round robins (a few notes have 3 or 4); ghost notes on D4, E4, F4, G4; 24-bit / 48 kHz FLAC, about 900 MB. The mic spots on the Mics picture follow Chris's description of the session: move the numbered dots in `index.html` (percent positions) if that changes.
+- **Plugin screenshot.** `assets/img/plugin-screenshot.(webp|png)` is assembled at 2x from the panel's own images (background, faders, knobs, lamps at their default values) and cropped to the part Decent Sampler shows between its header and keyboard. Decent Sampler counts control positions from below its 51 px header, so the controls are drawn 51 px lower than the preset's y values. Swap in a real Decent Sampler capture whenever you like (about 1600 px wide, no window title bar) and update `width`/`height` on that `<img>` if the size changes.
 - **Set up the Payhip product** (free plan), make the $9 product with the zip, and paste the link into `js/config.js`.
 - Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
 - **Example MIDI audio** lives in `assets/audio/midi/<slug>.mp3`, one per MIDI file, rendered from the instrument's SFZ with its default knob settings by `tools/render_demos.py`. To re-render after changing the MIDI or the samples:
   ```
-  python tools/render_demos.py "path/to/Chris Pecoraro Upright Bass.sfz" renders
+  python tools/render_demos.py "path/to/Upright Bass 2/Upright Bass.sfz" renders
   ```
-  then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (ffmpeg `loudnorm` to measure, `volume` + `alimiter`, a 0.4 s fade out). Each card's `data-src` points at its MP3. All audio is off until the re-recording (see below).
+  It also renders `tools/walking-line.mid` (made by `tools/make_midi.py`) to `walking-line.wav` for the Solo, dry player. Then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (two-pass ffmpeg `loudnorm`, linear, true peak -1.5 dB, a 1.5 s fade out). Each card's `data-src` points at its MP3; the walking line is `assets/audio/walking-line.mp3`.
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
 
 ## Slots waiting for files
@@ -81,16 +77,15 @@ These are already in the page and stay hidden or download-only until their file 
 
 | What | File | Where in `index.html` |
 |---|---|---|
-| Mic comparison clip (same 8 bars: DI, dynamic, SDC, all three) | `assets/audio/mic-comparison.mp3` | the `player--compact` in the Mics section: set `data-src` |
-| Specs still unknown | bit depth, sample rate, download size, DAWs tested | the commented lines in the Specs list |
+| Mic comparison clip (same 8 bars: each of the four mics alone, then all four) | `assets/audio/mic-comparison.mp3` | the `player--compact` in the Mics section: set `data-src` |
+| Specs still unknown | DAWs and systems tested | the commented line in the Specs list |
 
 A player without `data-peaks` works out its waveform from the audio, so new clips need no extra step.
 Keep demos under 40 seconds and near the walking line's loudness (about -17.5 LUFS).
 
 Photos (bass with mics for the hero, hands on strings, each mic, the room) and the 75-second video need page changes when they arrive; there are no slots for them yet.
 
-## Audio is switched off (Dec 2026)
+## Audio switch
 
-Every player (the walking line, the mic comparison and the seven style play buttons) is hidden until the bass is re-recorded: `SHOW_AUDIO: false` in `js/config.js`. The MP3s stay in `assets/audio/`. To turn audio back on after re-rendering:
-1. `SHOW_AUDIO: true` in `js/config.js`.
-2. In `index.html`, rename the first box title back to "Demos", put `<a href="#demos">Demos</a>` back in the nav, and say the lines can be heard in the "By style" intro.
+`SHOW_AUDIO` in `js/config.js` shows or hides every player (the walking line, the mic comparison and the seven style play buttons). It is `true`: the demos were re-rendered from the four-mic instrument in Dec 2026. To hide them again, set it to `false`, rename the first box title to "Example MIDI", drop `<a href="#demos">Demos</a>` from the nav, and take "Press play to hear one" out of the "By style" intro.
+
