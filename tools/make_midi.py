@@ -183,8 +183,8 @@ def bossa():
     notes = []
     for b, (root, fifth) in enumerate(chords):
         t = b * 4
-        notes += [(t, 1.35, n(root), 84), (t + 1.5, 0.4, n(root), 62),
-                  (t + 2, 1.35, n(fifth), 76), (t + 3.5, 0.4, n(fifth), 60)]
+        notes += [(t, 1.45, n(root), 84), (t + 1.5, 0.45, n(root), 62),
+                  (t + 2, 1.45, n(fifth), 76), (t + 3.5, 0.45, n(fifth), 60)]
     notes.append((16 * 4, 3, n("C2"), 80))
     return notes
 
@@ -219,7 +219,7 @@ def country():
         t = b * 4
         for i, (name, beats) in enumerate(bar):
             vel = 98 if i == 0 else 86
-            notes.append((t, beats * 0.7, n(name), vel))
+            notes.append((t, beats * 0.88, n(name), vel))  # let each note ring most of its length
             t += beats
     return notes
 

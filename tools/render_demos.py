@@ -100,19 +100,15 @@ def peaking(freq, bw_oct, gain_db):
 # Mic faders 0..100 (50 = as recorded, 0 = off), EQ in dB, high-pass in Hz, attack and
 # release in seconds, dynamics in %, the two switches True/False. Anything left out stays at the preset's default.
 # Reverb is Decent Sampler's own effect and isn't in the SFZ, so every demo is dry.
-SETTINGS = {
+SETTINGS = {  # all four mics up for every demo, small balance changes, at most a touch of EQ
     "walking-line": {},
-    "jazz-walking-blues-in-f": {"Dynamic": 35, "LDC": 65, "SDC Attack": 0, "SDC Neck": 50, "High": -1},
-    "jazz-ballad-in-g-minor": {"Dynamic": 0, "LDC": 70, "SDC Attack": 0, "SDC Neck": 45, "Low": 1, "High": -2,
-                               "Release": 0.8, "No open strings": True},
-    "bossa-nova-in-c": {"Dynamic": 30, "LDC": 65, "SDC Attack": 0, "SDC Neck": 45, "Mid": -2, "Attack": 0.01, "Dynamics": 70},
-    "afro-cuban-tumbao-in-c-minor": {"Dynamic": 70, "LDC": 35, "SDC Attack": 45, "SDC Neck": 0, "Mid": 2, "High-pass": 60,
-                                     "Release": 0.2},
-    "country-two-feel-in-g": {"Dynamic": 60, "LDC": 30, "SDC Attack": 55, "SDC Neck": 0, "High": 2, "High-pass": 45,
-                              "Release": 0.25},
-    "blues-shuffle-in-e": {"Dynamic": 65, "LDC": 55, "SDC Attack": 35, "SDC Neck": 0, "Mid": 3},
-    "lofi-hip-hop-in-f": {"Dynamic": 60, "LDC": 50, "SDC Attack": 0, "SDC Neck": 30, "Low": 2, "High": -3, "Release": 0.15,
-                          "Mono": True},
+    "jazz-walking-blues-in-f": {"Dynamic": 45, "LDC": 65, "SDC Attack": 45, "SDC Neck": 55},
+    "jazz-ballad-in-g-minor": {"Dynamic": 40, "LDC": 65, "SDC Attack": 40, "SDC Neck": 55, "High": -1},
+    "bossa-nova-in-c": {"Dynamic": 45, "LDC": 65, "SDC Attack": 45, "SDC Neck": 50},
+    "afro-cuban-tumbao-in-c-minor": {"Dynamic": 60, "LDC": 55, "SDC Attack": 55, "SDC Neck": 45},
+    "country-two-feel-in-g": {"Dynamic": 55, "LDC": 55, "SDC Attack": 60, "SDC Neck": 45, "High": 1},
+    "blues-shuffle-in-e": {"Dynamic": 60, "LDC": 60, "SDC Attack": 50, "SDC Neck": 45, "Mid": 1},
+    "lofi-hip-hop-in-f": {"Dynamic": 55, "LDC": 60, "SDC Attack": 40, "SDC Neck": 50, "High": -2},
 }
 
 
