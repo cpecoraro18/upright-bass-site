@@ -31,9 +31,13 @@ def vlq(x):
     return bytes(reversed(out))
 
 
-def write_midi(path, title, bpm, notes, numerator=4):
-    """notes: list of (start_beat, length_beats, midi_note, velocity)."""
+def write_midi(path, title, bpm, notes, numerator=4, bends=()):
+    """notes: list of (start_beat, length_beats, midi_note, velocity).
+    bends: list of (beat, semitones) pitch-wheel points, for a +/-2 semitone bend range."""
     events = []
+    for beat, semis in bends:
+        v = max(0, min(16383, round(8192 + semis / 2 * 8191)))
+        events.append((max(0, round(beat * PPQ)), 0, bytes([0xE0, v & 0x7F, v >> 7])))
     for start, length, note, vel in notes:
         on = round(start * PPQ)
         off = max(on + 1, round((start + length) * PPQ))
@@ -55,6 +59,20 @@ def write_midi(path, title, bpm, notes, numerator=4):
     with open(path, "wb") as f:
         f.write(b"MThd" + struct.pack(">IHHH", 6, 0, 1, PPQ))
         f.write(b"MTrk" + struct.pack(">I", len(track)) + track)
+
+
+def slide_bends(notes, slides, steps=12):
+    """Pitch-wheel slides into notes: slides = [(beat, from_semitones, length_beats)].
+    The note that starts nearest each beat starts bent by from_semitones (the default
+    Decent Sampler bend range is 2) and glides to its own pitch over length_beats."""
+    bends = []
+    for beat, semis, length in slides:
+        start = min(notes, key=lambda x: abs(x[0] - beat))[0]
+        bends.append((start - 0.02, semis))
+        for i in range(1, steps + 1):
+            f = i / steps
+            bends.append((start + length * f, semis * (1 - f) ** 2))
+    return bends
 
 
 def swing(beat, amount=2 / 3):
@@ -273,8 +291,8 @@ def walking_demo():
 LINES = [
     # file slug, title, bpm, generator, swing eighths, loosen() options for the style
     ("jazz-walking-blues-in-f", "Jazz: walking blues in F", 168, jazz_walking, True, dict(ghosts=(4, 8))),
-    ("jazz-ballad-in-g-minor", "Jazz ballad in G minor", 84, ballad, True, dict(accent_24=False, ghosts=(8, 12))),
-    ("bossa-nova-in-c", "Bossa nova in C", 132, bossa, False, dict(accent_24=False)),
+    ("jazz-ballad-in-g-minor", "Jazz ballad in G minor", 84, ballad, True, dict(accent_24=False, ghosts=(8, 12), slides=[(20, -2, 0.3)])),
+    ("bossa-nova-in-c", "Bossa nova in C", 132, bossa, False, dict(accent_24=False, slides=[(20, -2, 0.35)])),
     ("afro-cuban-tumbao-in-c-minor", "Afro-Cuban tumbao in C minor", 184, tumbao, False, dict(accent_24=False)),
     ("country-two-feel-in-g", "Country two-feel in G", 116, country, False, dict(accent_24=False)),
     ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False, dict()),
@@ -288,6 +306,7 @@ def main():
     for slug, title, bpm, gen, swung, feel in LINES:
         feel = dict(feel)
         rng = random.Random(feel.pop("seed", slug))  # same "human" feel every run
+        slides = feel.pop("slides", [])  # pitch-wheel slides, made after loosen() so they follow the played timing
         notes = gen()
         if swung:
             notes = [(swing(s), l, p, v) for s, l, p, v in notes]
@@ -296,7 +315,7 @@ def main():
         lo, hi = min(played), max(played)
         assert 28 <= lo and hi <= 57, (slug, lo, hi)
         path = os.path.join(out_dir, f"{slug}.mid")
-        write_midi(path, title, bpm, notes)
+        write_midi(path, title, bpm, notes, bends=slide_bends(notes, slides))
         ghosts = len(notes) - len(played)
         print(f"{path}  {bpm} bpm  notes {lo}-{hi}  {len(notes)} notes, {ghosts} ghost")
 

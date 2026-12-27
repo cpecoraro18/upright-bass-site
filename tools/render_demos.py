@@ -163,9 +163,13 @@ def render(sfz_path, mid_path, settings=None):
     # note list from the MIDI file, in seconds
     mid = mido.MidiFile(mid_path)
     t, on, notes = 0.0, {}, []
+    bend_t, bend_v = [0.0], [0.0]  # pitch wheel in semitones (SFZ default range +/-2)
     for msg in mid:
         t += msg.time
-        if msg.type == "note_on" and msg.velocity > 0:
+        if msg.type == "pitchwheel":
+            bend_t.append(t)
+            bend_v.append(msg.pitch / 8192 * 2)
+        elif msg.type == "note_on" and msg.velocity > 0:
             on[msg.note] = (t, msg.velocity)
         elif msg.type in ("note_off", "note_on") and msg.note in on:
             start, vel = on.pop(msg.note)
@@ -197,6 +201,10 @@ def render(sfz_path, mid_path, settings=None):
                 held = min(held, nxt - start)
             n_out = int((held + release) * SR)
             idx = np.arange(n_out) * rate
+            times = start + np.arange(n_out) / SR
+            bend = np.interp(times, bend_t, bend_v) if len(bend_t) > 1 else None
+            if bend is not None and np.any(np.abs(bend) > 1e-4):  # follow the pitch wheel
+                idx = np.concatenate([[0.0], np.cumsum(rate * 2 ** (bend[:-1] / 12))])
             idx = idx[idx < len(data) - 1]
             seg = np.stack([np.interp(idx, np.arange(len(data)), data[:, c]) for c in (0, 1)], axis=1)
             env = np.ones(len(seg), dtype=np.float32)
