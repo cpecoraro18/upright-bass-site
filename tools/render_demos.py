@@ -96,6 +96,51 @@ def peaking(freq, bw_oct, gain_db):
     return np.array(b) / den[0], np.array(den) / den[0]
 
 
+# Each demo's own sound, in the panel's units, so a buyer can dial in the same thing.
+# Mic faders 0..100 (50 = as recorded, 0 = off), EQ in dB, high-pass in Hz, attack and
+# release in seconds, dynamics in %, the two switches True/False. Anything left out stays at the preset's default.
+# Reverb is Decent Sampler's own effect and isn't in the SFZ, so every demo is dry.
+SETTINGS = {
+    "walking-line": {},
+    "jazz-walking-blues-in-f": {"Dynamic": 35, "LDC": 65, "SDC Attack": 0, "SDC Neck": 50, "High": -1},
+    "jazz-ballad-in-g-minor": {"Dynamic": 0, "LDC": 70, "SDC Attack": 0, "SDC Neck": 45, "Low": 1, "High": -2,
+                               "Release": 0.8, "No open strings": True},
+    "bossa-nova-in-c": {"Dynamic": 30, "LDC": 65, "SDC Attack": 0, "SDC Neck": 45, "Mid": -2, "Attack": 0.01, "Dynamics": 70},
+    "afro-cuban-tumbao-in-c-minor": {"Dynamic": 70, "LDC": 35, "SDC Attack": 45, "SDC Neck": 0, "Mid": 2, "High-pass": 60,
+                                     "Release": 0.2},
+    "country-two-feel-in-g": {"Dynamic": 60, "LDC": 30, "SDC Attack": 55, "SDC Neck": 0, "High": 2, "High-pass": 45,
+                              "Release": 0.25},
+    "blues-shuffle-in-e": {"Dynamic": 65, "LDC": 55, "SDC Attack": 35, "SDC Neck": 0, "Mid": 3},
+    "lofi-hip-hop-in-f": {"Dynamic": 60, "LDC": 50, "SDC Attack": 0, "SDC Neck": 30, "Low": 2, "High": -3, "Release": 0.15,
+                          "Mono": True},
+}
+
+
+def panel_to_cc(settings):
+    """Panel values -> the SFZ's CCs (same mapping as the Decent Sampler preset)."""
+    import math
+    cc = {}
+    for i, mic in enumerate(("Dynamic", "LDC", "SDC Attack", "SDC Neck")):
+        if mic in settings:
+            cc[20 + i] = settings[mic] * 127 / 100
+    for i, band in enumerate(("Low", "Mid", "High")):
+        if band in settings:
+            cc[40 + i] = (settings[band] + 12) * 127 / 24
+    if "High-pass" in settings:
+        cc[43] = 1200 * math.log2(settings["High-pass"] / 20) * 127 / 5573
+    if "Attack" in settings:
+        cc[44] = (settings["Attack"] - 0.002) * 127 / 0.3
+    if "Release" in settings:
+        cc[45] = (settings["Release"] - 0.05) * 127 / 2
+    if "Dynamics" in settings:
+        cc[46] = settings["Dynamics"] * 127 / 100
+    if "No open strings" in settings:
+        cc[30] = 127 if settings["No open strings"] else 0
+    if "Mono" in settings:
+        cc[31] = 127 if settings["Mono"] else 0
+    return cc
+
+
 _cache = {}
 
 
@@ -109,8 +154,9 @@ def load(path):
     return _cache[path]
 
 
-def render(sfz_path, mid_path):
+def render(sfz_path, mid_path, settings=None):
     regions, ccs = parse_sfz(sfz_path)
+    ccs.update(panel_to_cc(settings or {}))
     base = os.path.dirname(sfz_path)
     regions = [r for r in regions if active(r, ccs)]
     g = regions[0]
@@ -133,7 +179,9 @@ def render(sfz_path, mid_path):
     total = int((notes[-1][1] + release + 0.6) * SR)
     out = np.zeros((total, 2), dtype=np.float32)
     seq = {}
-    for start, end, key, vel in notes:
+    starts = [n[0] for n in notes]
+    for idx_note, (start, end, key, vel) in enumerate(notes):
+        nxt = next((t for t in starts[idx_note + 1:] if t > start), None)
         pos = seq.get(key, 0) % seq_length + 1
         seq[key] = seq.get(key, 0) + 1
         for r in regions:
@@ -143,10 +191,14 @@ def render(sfz_path, mid_path):
                 continue
             if int(r.get("seq_position", 1)) != pos:
                 continue
+            if cc_gain(r, ccs) == 0:  # mic switched off
+                continue
             data = load(os.path.join(base, r["sample"].replace("\\", "/")))
             cents = (key - int(r.get("pitch_keycenter", key))) * 100 + float(r.get("tune", 0))
             rate = 2 ** (cents / 1200)
             held = end - start
+            if "off_by" in r and nxt is not None:  # Mono: the next note releases this one
+                held = min(held, nxt - start)
             n_out = int((held + release) * SR)
             idx = np.arange(n_out) * rate
             idx = idx[idx < len(data) - 1]
@@ -190,7 +242,7 @@ def main():
     for mid_path in files:
         name = os.path.basename(mid_path)
         if True:
-            audio = render(sfz_path, mid_path)
+            audio = render(sfz_path, mid_path, SETTINGS.get(name[:-4], {}))
             path = os.path.join(out_dir, name[:-4] + ".wav")
             sf.write(path, audio, SR, subtype="PCM_24")
             print(path, round(len(audio) / SR, 1), "s")
