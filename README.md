@@ -9,7 +9,7 @@ css/style.css       all styling (panel colours: #151415 / #F4F0E8 / #E8DCC4, Arc
 js/config.js        BUY_URL: the store link (the only thing to edit when the store is ready)
 js/main.js          Buy buttons, the demo players, and play buttons on the MIDI cards
 assets/audio/       demo MP3s (trimmed, short fades, ~-17.5 LUFS)
-assets/midi/        example bass-line MIDI in seven styles + a zip of all of them
+assets/midi/        example bass-line MIDI in eight styles + a zip of all of them
 tools/make_midi.py  writes assets/midi/ (python tools/make_midi.py, no packages needed)
 assets/img/         screenshot, panel art, bass cutout, logo, og-image.jpg (1200x630), icons
 CNAME               upright.chrispecmusic.com
@@ -60,7 +60,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
 ## Still to do (Chris)
 
 - **License wording is a DRAFT.** The FAQ currently says: use it royalty-free in your own music, including commercial releases; don't resell or redistribute the samples. Confirm or change it in `index.html` (FAQ, "Can I use it on my releases?").
-- **Four-mic version (Dec 2026).** The page describes the finished four-mic instrument (Upright Bass 2): LDC, SDC Attack, SDC Neck and dynamic; 28 notes sampled E1 to G3, playable C1 to C4; 4 dynamic layers; up to 5 round robins (a few notes have 3 or 4); ghost notes on D4, E4, F4, G4; 24-bit / 48 kHz FLAC, about 900 MB. The mic spots on the Mics picture follow Chris's description of the session: move the numbered dots in `index.html` (percent positions) if that changes.
+- **Four-mic version (Dec 2026).** The page describes the finished four-mic instrument (Upright Bass 2): LDC, SDC Attack, SDC Neck and dynamic; 28 notes sampled E1 to G3, playable C1 to C4; 4 dynamic layers; up to 5 round robins (a few notes have 3 or 4); ghost notes on D4, E4, F4, G4; hits on A4 (string snap), B4 (palm slap), C5 (low body thump), D5 (high body tap); string stops on note release with a Noise knob (default 40); 24-bit / 48 kHz FLAC, about 900 MB. The mic spots on the Mics picture follow Chris's description of the session: move the numbered dots in `index.html` (percent positions) if that changes.
 - **Plugin screenshot.** `assets/img/plugin-screenshot.(webp|png)` is assembled at 2x from the panel's own images (background, faders, knobs, lamps at their default values) and cropped to the part Decent Sampler shows between its header and keyboard. Decent Sampler counts control positions from below its 51 px header, so the controls are drawn 51 px lower than the preset's y values. Swap in a real Decent Sampler capture whenever you like (about 1600 px wide, no window title bar) and update `width`/`height` on that `<img>` if the size changes.
 - **Set up the Payhip product** (free plan), make the $9 product with the zip, and paste the link into `js/config.js`.
 - Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
@@ -68,7 +68,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
   ```
   python tools/render_demos.py "path/to/Upright Bass 2/Upright Bass.sfz" renders
   ```
-  It also renders `tools/walking-line.mid` to `walking-line.wav` for the Solo, dry player. That file is the exact walking-line take Chris picked in Dec 2026, so `tools/make_midi.py` leaves it alone; `make_midi.py` writes the seven downloads, each run through `loosen()` (slow timing drift, 12 ms behind the beat, smooth phrase-shaped velocities, varied lengths, ghost notes on the jazz lines) with settings per style in `LINES`. The demos are rendered from the build with the smoother velocity curve (Upright Bass 4 in Dec 2026); the renderer follows `amp_velcurve_N`, per-region `amp_veltrack` and any EQ band that isn't at 0 dB. Then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (two-pass ffmpeg `loudnorm`, linear, true peak -1.5 dB, a 1.5 s fade out). Each card's `data-src` points at its MP3; the walking line is `assets/audio/walking-line.mp3`.
+  It also renders `tools/walking-line.mid` to `walking-line.wav` for the Solo, dry player. That file is the exact walking-line take Chris picked in Dec 2026, so `tools/make_midi.py` leaves it alone; `make_midi.py` writes the eight downloads, each run through `loosen()` (slow timing drift, 12 ms behind the beat, smooth phrase-shaped velocities, varied lengths, ghost notes on the jazz lines) with settings per style in `LINES`. The demos are rendered from Upright Bass 7 (Dec 27, 2026: Upright Bass 4's sound plus the hits and string stops, Noise at its default 40); the renderer plays one-shot hits and stops to their end and the stops on note release; the renderer follows `amp_velcurve_N`, per-region `amp_veltrack` and any EQ band that isn't at 0 dB. Then level each WAV to about -17.5 LUFS and encode to 192 kbps MP3 (two-pass ffmpeg `loudnorm`, linear, true peak -1.5 dB, a 1.5 s fade out). Each card's `data-src` points at its MP3; the walking line is `assets/audio/walking-line.mp3`.
 - `assets/audio/open-vs-closed.mp3` is no longer on the page (the open/stopped strings switch is now one line in the features). Delete it if you don't want it back.
 
 ## Slots waiting for files
@@ -89,5 +89,5 @@ The demo video is `assets/video/upright-bass-demo-v4.mp4` (1920x1080 H.264/AAC w
 
 ## Audio switch
 
-`SHOW_AUDIO` in `js/config.js` shows or hides every player (the walking line, the mic comparison and the seven style play buttons). It is `true`: the demos were re-rendered from the four-mic instrument in Dec 2026. To hide them again, set it to `false`, rename the first box title to "Example MIDI", drop `<a href="#demos">Demos</a>` from the nav, and take "Press play to hear one" out of the "By style" intro.
+`SHOW_AUDIO` in `js/config.js` shows or hides every player (the walking line, the mic comparison and the eight style play buttons). It is `true`: the demos were re-rendered from the four-mic instrument in Dec 2026. To hide them again, set it to `false`, rename the first box title to "Example MIDI", drop `<a href="#demos">Demos</a>` from the nav, and take "Press play to hear one" out of the "By style" intro.
 

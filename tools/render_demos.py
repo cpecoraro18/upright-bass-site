@@ -128,6 +128,8 @@ def panel_to_cc(settings):
         cc[44] = (settings["Attack"] - 0.002) * 127 / 0.3
     if "Release" in settings:
         cc[45] = (settings["Release"] - 0.05) * 127 / 2
+    if "Noise" in settings:
+        cc[47] = settings["Noise"] * 127 / 100
     if "Dynamics" in settings:
         cc[46] = settings["Dynamics"] * 127 / 100
     if "No open strings" in settings:
@@ -172,7 +174,7 @@ def render(sfz_path, mid_path, settings=None):
             notes.append((start, t, msg.note, vel))
     notes.sort()
 
-    total = int((notes[-1][1] + release + 0.6) * SR)
+    total = int((max(n[1] for n in notes) + release + 1.2) * SR)
     out = np.zeros((total, 2), dtype=np.float32)
     seq = {}
     starts = [n[0] for n in notes]
@@ -190,12 +192,13 @@ def render(sfz_path, mid_path, settings=None):
             if cc_gain(r, ccs) == 0:  # mic switched off
                 continue
             data = load(os.path.join(base, r["sample"].replace("\\", "/")))
-            cents = (key - int(r.get("pitch_keycenter", key))) * 100 + float(r.get("tune", 0))
+            cents = (key - int(r.get("pitch_keycenter", key))) * float(r.get("pitch_keytrack", 100)) + float(r.get("tune", 0))
             rate = 2 ** (cents / 1200)
             held = end - start
             if "off_by" in r and nxt is not None:  # Mono: the next note releases this one
                 held = min(held, nxt - start)
-            n_out = int((held + release) * SR)
+            whole = r.get("loop_mode") == "one_shot"  # slaps, body hits and string stops play to their end
+            n_out = len(data) * 2 if whole else int((held + release) * SR)
             idx = np.arange(n_out) * rate
             idx = idx[idx < len(data) - 1]
             seg = np.stack([np.interp(idx, np.arange(len(data)), data[:, c]) for c in (0, 1)], axis=1)
@@ -203,11 +206,11 @@ def render(sfz_path, mid_path, settings=None):
             a = min(len(seg), max(1, int(attack * SR)))
             env[:a] = np.linspace(0, 1, a)
             h = int(held * SR)
-            if h < len(seg):
+            if h < len(seg) and not whole:
                 rel = len(seg) - h
                 env[h:] *= np.linspace(1, 0, rel) ** 2
             gain = 10 ** (float(r.get("volume", 0)) / 20) * cc_gain(r, ccs) * vel_gain(r, ccs, vel)
-            s = int(start * SR)
+            s = int((start + held if r.get("trigger") == "release" else start) * SR)  # a string stop plays when the key is let go
             seg = (seg * env[:, None] * gain).astype(np.float32)
             stop = min(total, s + len(seg))
             out[s:stop] += seg[: stop - s]
