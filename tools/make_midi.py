@@ -5,6 +5,7 @@ No packages needed. Note numbers use C4 = 60, so E1 = 28 is the open E string
 (Decent Sampler labels the same key "E0"). Every line stays between E1 and A2,
 inside the instrument's playable range.
 """
+import math
 import os
 import random
 import struct
@@ -65,11 +66,69 @@ def swing(beat, amount=2 / 3):
     return beat
 
 
-def human(rng, notes, t=0.012, v=6):
-    out = []
-    for s, l, p, vel in notes:
-        out.append((max(0, s + rng.uniform(-t, t)), l, p, max(1, min(127, vel + rng.randint(-v, v)))))
-    return out
+GHOST_KEYS = {"E": 62, "A": 64, "D": 65, "G": 67}  # the instrument's ghost-note keys, one per string
+STRINGS = "EADG"
+
+
+def string_of(key):
+    return "E" if key <= 32 else "A" if key <= 37 else "D" if key <= 42 else "G"
+
+
+def loosen(rng, notes, bpm, accent_24=True, ghosts=(0, 0), keep_long=1.5):
+    """Plays the written line like a person (the recipe behind the walking-line preview Chris liked).
+
+    Timing drifts slowly instead of jittering (drift = 0.8 * drift + gauss(0, 3.5 ms)), sits
+    12 ms behind the beat, with beats 2 and 4 4 ms earlier. Velocity follows a 4-bar phrase
+    arc and the pitch, keeps a little of the written accents, and stays in 50..112, so
+    neighbouring notes rarely jump far. Lengths vary between 90 and 100 % of the written
+    length (notes longer than keep_long beats keep theirs). ghosts=(lo, hi) adds a ghost note
+    every lo..hi beats on the last triplet of a beat (0 = none).
+    """
+    sec = 60.0 / bpm
+    ms = lambda x: x / 1000.0 / sec  # milliseconds -> beats
+    written = [v for *_, v in notes]
+    mean_v = sum(written) / len(written)
+    out, drift, last_phrase = [], 0.0, -1
+    for s, l, p, vel in sorted(notes):
+        drift = 0.8 * drift + rng.gauss(0, 3.5)
+        beat_in_bar = int(round(s)) % 4
+        on_24 = abs(s - round(s)) < 0.05 and beat_in_bar in (1, 3)
+        shift = 12 + drift - (4 if on_24 else 0)
+        pos = (s % 16) / 16.0
+        phrase = int(s // 16)
+        v = (82 + 9 * math.sin(math.pi * min(1.0, pos * 1.15))
+             + 0.35 * (p - 37) + 0.6 * (vel - mean_v) + rng.gauss(0, 2.5))
+        if accent_24 and on_24:
+            v += 6
+        if phrase != last_phrase:
+            v += 4
+            last_phrase = phrase
+        if l > keep_long:
+            length = l
+        elif 0.85 <= l <= 1.0:  # quarter notes: 90 to 100 % of the beat
+            length = rng.uniform(0.9, 1.0)
+        else:
+            length = l * rng.uniform(0.93, 1.03)
+        out.append((max(0.0, s + ms(shift)), length, p, int(max(50, min(112, round(v))))))
+    # the ending comes down gently
+    end = max(s for s, *_ in out)
+    out = [(s, l, p, v - 6 if s >= end - 0.01 else v) for s, l, p, v in out]
+    if ghosts[0]:
+        nxt = rng.randint(*ghosts)
+        written_starts = sorted(notes)
+        for i, (s, l, p, vel) in enumerate(written_starts[:-1]):
+            if s < nxt or abs(s - round(s)) > 0.05:
+                continue
+            following = written_starts[i + 1][0]
+            if following - s < 0.99:  # only between notes a beat or more apart
+                continue
+            st = string_of(p)
+            if rng.random() < 0.3:
+                st = STRINGS[max(0, min(3, STRINGS.index(st) + rng.choice((-1, 1))))]
+            t = round(s) + 2 / 3 + ms(10 + rng.uniform(-4, 4))
+            out.append((t, 0.1 / sec, GHOST_KEYS[st], rng.randint(46, 62)))
+            nxt = s + rng.randint(*ghosts)
+    return sorted(out)
 
 
 def quarters(bars, start_bar=0, vel=(96, 82, 90, 82), length=0.92):
@@ -124,8 +183,8 @@ def bossa():
     notes = []
     for b, (root, fifth) in enumerate(chords):
         t = b * 4
-        notes += [(t, 1.35, n(root), 84), (t + 1.5, 0.4, n(root), 62),
-                  (t + 2, 1.35, n(fifth), 76), (t + 3.5, 0.4, n(fifth), 60)]
+        notes += [(t, 1.45, n(root), 84), (t + 1.5, 0.45, n(root), 62),
+                  (t + 2, 1.45, n(fifth), 76), (t + 3.5, 0.45, n(fifth), 60)]
     notes.append((16 * 4, 3, n("C2"), 80))
     return notes
 
@@ -160,7 +219,7 @@ def country():
         t = b * 4
         for i, (name, beats) in enumerate(bar):
             vel = 98 if i == 0 else 86
-            notes.append((t, beats * 0.7, n(name), vel))
+            notes.append((t, beats * 0.88, n(name), vel))  # let each note ring most of its length
             t += beats
     return notes
 
@@ -220,42 +279,38 @@ def walking_demo():
     return notes
 
 
-# Not a download: the MIDI behind the page's "Solo, dry" walking-line demo.
-DEMO = ("walking-line", "Walking line demo, blues in Bb", 132, walking_demo, True)
 
 LINES = [
-    # file slug, title, bpm, generator, swing eighths
-    ("jazz-walking-blues-in-f", "Jazz: walking blues in F", 168, jazz_walking, True),
-    ("jazz-ballad-in-g-minor", "Jazz ballad in G minor", 84, ballad, True),
-    ("bossa-nova-in-c", "Bossa nova in C", 132, bossa, False),
-    ("afro-cuban-tumbao-in-c-minor", "Afro-Cuban tumbao in C minor", 184, tumbao, False),
-    ("country-two-feel-in-g", "Country two-feel in G", 116, country, False),
-    ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False),
-    ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False),
+    # file slug, title, bpm, generator, swing eighths, loosen() options for the style
+    ("jazz-walking-blues-in-f", "Jazz: walking blues in F", 168, jazz_walking, True, dict(ghosts=(4, 8))),
+    ("jazz-ballad-in-g-minor", "Jazz ballad in G minor", 84, ballad, True, dict(accent_24=False, ghosts=(8, 12))),
+    ("bossa-nova-in-c", "Bossa nova in C", 132, bossa, False, dict(accent_24=False)),
+    ("afro-cuban-tumbao-in-c-minor", "Afro-Cuban tumbao in C minor", 184, tumbao, False, dict(accent_24=False)),
+    ("country-two-feel-in-g", "Country two-feel in G", 116, country, False, dict(accent_24=False)),
+    ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False, dict()),
+    ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False, dict(accent_24=False)),
 ]
 
 
 def main():
     out_dir = os.path.join(os.path.dirname(__file__), "..", "assets", "midi")
     os.makedirs(out_dir, exist_ok=True)
-    for slug, title, bpm, gen, swung in LINES:
+    for slug, title, bpm, gen, swung, feel in LINES:
         rng = random.Random(slug)  # same "human" feel every run
         notes = gen()
         if swung:
             notes = [(swing(s), l, p, v) for s, l, p, v in notes]
-        notes = human(rng, notes)
-        lo = min(p for _, _, p, _ in notes)
-        hi = max(p for _, _, p, _ in notes)
+        notes = loosen(rng, notes, bpm, **feel)
+        played = [p for _, _, p, _ in notes if p not in GHOST_KEYS.values()]
+        lo, hi = min(played), max(played)
         assert 28 <= lo and hi <= 57, (slug, lo, hi)
         path = os.path.join(out_dir, f"{slug}.mid")
         write_midi(path, title, bpm, notes)
-        print(f"{path}  {bpm} bpm  notes {lo}-{hi}  {len(notes)} events")
+        ghosts = len(notes) - len(played)
+        print(f"{path}  {bpm} bpm  notes {lo}-{hi}  {len(notes)} notes, {ghosts} ghost")
 
-    slug, title, bpm, gen, swung = DEMO
-    notes = human(random.Random(slug), [(swing(s), l, p, v) for s, l, p, v in gen()])
-    path = os.path.join(os.path.dirname(__file__), f"{slug}.mid")
-    write_midi(path, title, bpm, notes)
-    print(path)
+    # tools/walking-line.mid (the page's "Solo, dry" demo) is not made here any more: it is the
+    # exact walking-line performance Chris picked in Dec 2026 ("Everything, played like a person").
 
     zip_path = os.path.join(out_dir, "upright-bass-example-midi.zip")
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
