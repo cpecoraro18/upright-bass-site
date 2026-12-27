@@ -68,6 +68,7 @@ def swing(beat, amount=2 / 3):
 
 GHOST_KEYS = {"E": 62, "A": 64, "D": 65, "G": 67}  # the instrument's ghost-note keys, one per string
 STRINGS = "EADG"
+HITS = {"snap": 69, "slap": 71, "thump": 72, "tap": 74}  # A4 string snap, B4 palm slap, C5 low body thump, D5 high body tap
 
 
 def string_of(key):
@@ -251,6 +252,28 @@ def lofi():
     return notes
 
 
+def slap_and_hits():
+    """Rockabilly slap in E: root and fifth on 1 and 3, the string snap on 2 and 4,
+    then a two-bar break on the body thump and tap, and back in for the last chord."""
+    roots = [("E1", "B1"), ("E1", "B1"), ("A1", "E2"), ("A1", "E2"),
+             ("E1", "B1"), ("B1", "F#1"), ("E1", "B1"), ("B1", "F#1")]
+    notes = []
+    for b, (root, fifth) in enumerate(roots):
+        t = b * 4
+        notes += [(t, 0.7, n(root), 98), (t + 2, 0.7, n(fifth), 90)]
+        notes += [(t + 1, 0.2, HITS["snap"], 96), (t + 3, 0.2, HITS["snap"], 96)]
+        if b % 2 == 1:
+            notes.append((t + 3.5, 0.2, HITS["snap"], 72))  # a double on the and of 4
+    t = 32  # break: body only
+    for beat, hit, vel in [(0, "thump", 100), (1, "tap", 88), (1.5, "tap", 70), (2, "thump", 96),
+                           (3, "tap", 88), (3.5, "slap", 84), (4, "thump", 100), (5, "tap", 88),
+                           (5.5, "thump", 80), (6, "thump", 96), (6.5, "tap", 76), (7, "slap", 92),
+                           (7.5, "slap", 80)]:
+        notes.append((t + beat, 0.2, HITS[hit], vel))
+    notes += [(40, 2.5, n("E1"), 100), (40, 0.2, HITS["slap"], 96)]
+    return notes
+
+
 def walking_demo():
     """The page's solo demo: 12-bar blues in Bb, starting quiet and building."""
     bars = [
@@ -279,6 +302,7 @@ LINES = [
     ("country-two-feel-in-g", "Country two-feel in G", 116, country, False, dict(accent_24=False)),
     ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False, dict()),
     ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False, dict(accent_24=False, seed="lofi-a-long-notes")),  # the take Chris picked
+    ("slap-and-body-hits-in-e", "Slap and body hits in E", 152, slap_and_hits, False, dict(accent_24=False)),
 ]
 
 
@@ -292,12 +316,12 @@ def main():
         if swung:
             notes = [(swing(s), l, p, v) for s, l, p, v in notes]
         notes = loosen(rng, notes, bpm, **feel)
-        played = [p for _, _, p, _ in notes if p not in GHOST_KEYS.values()]
+        played = [p for _, _, p, _ in notes if p not in GHOST_KEYS.values() and p not in HITS.values()]
         lo, hi = min(played), max(played)
         assert 28 <= lo and hi <= 57, (slug, lo, hi)
         path = os.path.join(out_dir, f"{slug}.mid")
         write_midi(path, title, bpm, notes)
-        ghosts = len(notes) - len(played)
+        ghosts = sum(1 for _, _, p, _ in notes if p in GHOST_KEYS.values())
         print(f"{path}  {bpm} bpm  notes {lo}-{hi}  {len(notes)} notes, {ghosts} ghost")
 
     # tools/walking-line.mid (the page's "Solo, dry" demo) is not made here any more: it is the
