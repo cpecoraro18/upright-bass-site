@@ -253,22 +253,30 @@ def lofi():
 
 
 def slap_and_hits():
-    """Rockabilly slap in E, kept to what one player can do: root and fifth plucked on 1 and 3,
-    the string snap on 2 and 4 (a beat apart, time for the hand to come back), then a two-bar
-    break on the body, one hit at a time, and back in for the last note."""
+    """Rockabilly slap in E at a moderate swing: the slaps carry the groove the whole way,
+    in quarter notes and swung eighths only (no 16ths or bursts), one hit at a time.
+    Plucks on 1 and 3, the string snap on 2 and 4, the palm slap on some 4s, a swung
+    pickup snap before some bars, and a two-bar break on the body thump and tap."""
     roots = [("E1", "B1"), ("E1", "B1"), ("A1", "E2"), ("A1", "E2"),
-             ("E1", "B1"), ("B1", "F#1"), ("E1", "B1"), ("B1", "F#1")]
+             ("E1", "B1"), ("E1", "B1"), ("B1", "F#1"), ("A1", "E2")]
     notes = []
     for b, (root, fifth) in enumerate(roots):
         t = b * 4
-        notes += [(t, 0.7, n(root), 98), (t + 2, 0.7, n(fifth), 90)]
-        notes += [(t + 1, 0.2, HITS["snap"], 96), (t + 3, 0.2, HITS["snap"], 96)]
-    t = 32  # break: body only, never two hits at once
-    for beat, hit, vel in [(0, "thump", 100), (1, "tap", 88), (2, "thump", 96), (3, "tap", 88),
-                           (3.5, "tap", 72), (4, "thump", 100), (5, "tap", 88), (6, "thump", 96),
-                           (7, "slap", 92)]:
+        notes += [(t, 0.75, n(root), 98), (t + 2, 0.75, n(fifth), 90)]
+        notes.append((t + 1, 0.2, HITS["snap"], 96))
+        notes.append((t + 3, 0.2, HITS["slap" if b % 2 == 0 and b >= 4 else "snap"], 96))
+        if b % 2 == 1:
+            notes.append((t + 3.5, 0.2, HITS["snap"], 80))  # swung pickup into the next bar
+    t = 32  # break: the body, quarter notes and one swung pickup per bar
+    for beat, hit, vel in [(0, "thump", 100), (1, "tap", 92), (2, "thump", 96), (3, "tap", 92),
+                           (3.5, "slap", 82), (4, "thump", 100), (5, "tap", 92), (6, "thump", 96),
+                           (7, "slap", 96), (7.5, "snap", 82)]:
         notes.append((t + beat, 0.2, HITS[hit], vel))
-    notes.append((40, 2.5, n("E1"), 100))
+    for b, (root, fifth) in enumerate([("E1", "B1"), ("B1", "F#1")]):  # back in
+        t = 40 + b * 4
+        notes += [(t, 0.75, n(root), 98), (t + 2, 0.75, n(fifth), 90)]
+        notes += [(t + 1, 0.2, HITS["snap"], 96), (t + 3, 0.2, HITS["slap"], 96)]
+    notes.append((48, 2.5, n("E1"), 100))
     return notes
 
 
@@ -300,7 +308,7 @@ LINES = [
     ("country-two-feel-in-g", "Country two-feel in G", 116, country, False, dict(accent_24=False)),
     ("blues-shuffle-in-e", "Blues shuffle in E", 128, blues_shuffle, False, dict()),
     ("lofi-hip-hop-in-f", "Lo-fi hip-hop in F", 82, lofi, False, dict(accent_24=False, seed="lofi-a-long-notes")),  # the take Chris picked
-    ("slap-and-body-hits-in-e", "Slap and body hits in E", 152, slap_and_hits, False, dict(accent_24=False)),
+    ("slap-and-body-hits-in-e", "Slap and body hits in E", 132, slap_and_hits, True, dict(accent_24=False)),
 ]
 
 
