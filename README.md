@@ -1,6 +1,6 @@
 # upright.chrispecmusic.com
 
-Sales page for the **Upright Bass** (Decent Sampler + SFZ, $12).
+Sales page for the **Upright Bass** (Decent Sampler + SFZ, plus a separate Kontakt zip for full Kontakt 7.10.6+, $12).
 Plain static files for GitHub Pages: no build step. Separate from the main chrispecmusic.com site.
 
 ```
