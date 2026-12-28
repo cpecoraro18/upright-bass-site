@@ -10,7 +10,7 @@
     if (ready) {
       el.href = url;
       el.removeAttribute("aria-disabled");
-      el.textContent = cfg.PRICE_LABEL || "Buy for $12";
+      el.textContent = cfg.PRICE ? "Buy for " + cfg.PRICE : "Buy now";
     } else {
       el.removeAttribute("href");
       el.setAttribute("aria-disabled", "true");
