@@ -1,6 +1,6 @@
 # upright.chrispecmusic.com
 
-Sales page for the **Upright Bass** (Decent Sampler + SFZ, plus a separate Kontakt zip for full Kontakt 7.10.6+, $12).
+Sales page for the **Upright Bass** (Decent Sampler + SFZ, plus a separate Kontakt zip for full Kontakt 7.10.6+).
 Plain static files for GitHub Pages: no build step. Separate from the main chrispecmusic.com site.
 
 ```
@@ -11,7 +11,7 @@ js/main.js          Buy buttons, the demo players, and play buttons on the MIDI 
 assets/audio/       demo MP3s (trimmed, short fades, ~-17.5 LUFS)
 assets/midi/        example bass-line MIDI in eight styles + a zip of all of them
 tools/make_midi.py  writes assets/midi/ (python tools/make_midi.py, no packages needed)
-assets/img/         screenshot, panel art, bass cutout, logo, og-image-v2.jpg (1200x630), icons
+assets/img/         screenshot, panel art, bass cutout, logo, og-image-v3.jpg (1200x630), icons
 CNAME               upright.chrispecmusic.com
 .nojekyll           tells GitHub Pages to serve the files as-is
 ```
@@ -33,7 +33,7 @@ BUY_URL: "https://payhip.com/b/XXXX",   // the Payhip product link
 ```
 
 - Empty (as now): every Buy button says **Coming soon** and is disabled, so nothing links anywhere broken.
-- Set to an `https://` link: every Buy button (header, hero, the $12 box) reads **Buy for $12** and opens that link.
+- Set to an `https://` link: every Buy button (header, hero, the closing box) reads **Buy for** + `PRICE` and opens that link. `PRICE` in `js/config.js` is the only place the price appears on the site (not in the page text, metadata, link-preview image or video), so a price change is that one line plus Payhip.
 
 No store embed scripts are on the page; a plain product link works.
 
@@ -62,7 +62,7 @@ Check it with `nslookup upright.chrispecmusic.com`: it should answer with `cpeco
 - **License wording is a DRAFT.** The FAQ currently says: use it royalty-free in your own music, including commercial releases; don't resell or redistribute the samples. Confirm or change it in `index.html` (FAQ, "Can I use it on my releases?").
 - **Four-mic version (Dec 2026).** The page describes the finished four-mic instrument (Upright Bass 2): LDC, SDC Attack, SDC Neck and dynamic; 28 notes sampled E1 to G3, playable C1 to C4; 4 dynamic layers; up to 5 round robins (a few notes have 3 or 4); ghost notes on D4, E4, F4, G4; hits on A4 (string snap), B4 (palm slap), C5 (low body thump), D5 (high body tap); string stops on note release with a Noise knob (default 40); 24-bit / 48 kHz FLAC, about 900 MB. The mic spots on the Mics picture follow Chris's description of the session: move the numbered dots in `index.html` (percent positions) if that changes.
 - **Plugin screenshot.** `assets/img/plugin-screenshot.(webp|png)` is assembled at 2x from the panel's own images (background, faders, knobs, lamps at their default values) and cropped to the part Decent Sampler shows between its header and keyboard. Decent Sampler counts control positions from below its 51 px header, so the controls are drawn 51 px lower than the preset's y values. Swap in a real Decent Sampler capture whenever you like (about 1600 px wide, no window title bar) and update `width`/`height` on that `<img>` if the size changes.
-- **Set up the Payhip product** (free plan), make the $12 product with the zip, and paste the link into `js/config.js`.
+- **Set up the Payhip product** (free plan), make the product with the zip, and paste the link into `js/config.js`.
 - Read through the copy once. It's written neutrally now: the product is "Upright Bass" and the name only shows in the header logo, the footer and the plugin screenshot.
 - **Example MIDI audio** lives in `assets/audio/midi/<slug>.mp3`, one per MIDI file, rendered from the instrument's SFZ with its default knob settings by `tools/render_demos.py`. To re-render after changing the MIDI or the samples:
   ```
