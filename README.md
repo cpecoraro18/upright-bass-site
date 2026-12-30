@@ -31,7 +31,7 @@ Open http://localhost:8000. (Use the server, not a double-clicked file, so the a
 Open `js/config.js` and paste the checkout link between the quotes:
 
 ```js
-BUY_URL: "https://payhip.com/b/XXXX",   // the Payhip product link
+BUY_URL: "https://payhip.com/buy?link=XXXX",   // Payhip direct checkout link (product code from https://payhip.com/b/XXXX)
 ```
 
 - Empty (as now): every Buy button says **Coming soon** and is disabled, so nothing links anywhere broken.
