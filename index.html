@@ -26,9 +26,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;display=swap">
+  <link rel="preload" as="font" href="assets/fonts/archivo-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="preload" as="image" href="assets/img/plugin-screenshot.webp" type="image/webp">
 
@@ -99,7 +97,7 @@
         <h2 class="box__title">See it in action</h2>
         <p class="box__intro">A two-minute tour: the bass on a walking line, each mic alone and then all four together, slaps and body hits, then seven more of the example styles, each on a different pair or trio of mics. Each style starts with the bass alone, then a band joins in. The drums, piano, guitar and percussion are only there for the demo and don't come with the bass.</p>
         <div class="video">
-          <video controls playsinline preload="none" poster="assets/video/upright-bass-demo-poster.jpg" width="1280" height="720">
+          <video aria-label="Demo video of the upright bass" controls playsinline preload="none" poster="assets/video/upright-bass-demo-poster.jpg" width="1280" height="720">
             <source src="assets/video/upright-bass-demo-v11.mp4" type="video/mp4">
             Your browser can't play this video. <a href="assets/video/upright-bass-demo-v11.mp4">Download it</a> instead.
           </video>
@@ -364,7 +362,11 @@
           </details>
           <details>
             <summary>Can I use it on my releases?</summary>
-            <p>Yes. Use it royalty-free in your own music, including commercial releases. The license is for one person, on any computers they own. Just don't resell or redistribute the samples themselves.</p>
+            <p>Yes. Use it royalty-free in your own music, including commercial releases. The license is for one person, on any computers they own. Just don't resell, share or redistribute the samples or the instrument. The full wording is on the <a href="legal.html#license">license page</a>.</p>
+          </details>
+          <details>
+            <summary>Can I get a refund?</summary>
+            <p>If it doesn't work for you and we can't fix it, email within 14 days of buying and you'll get your money back. Details are under <a href="legal.html#refunds">Refunds</a>.</p>
           </details>
         </div>
       </div>
@@ -383,7 +385,14 @@
   <footer class="foot">
     <div class="wrap foot__inner">
       <p>From Chris Pecoraro Music.</p>
-      <a href="https://chrispecmusic.com/">chrispecmusic.com</a>
+      <div class="foot__links">
+        <a href="legal.html#license">License</a>
+        <a href="legal.html#refunds">Refunds</a>
+        <a href="legal.html#privacy">Privacy</a>
+        <a href="mailto:contact@chrispecmusic.com">Contact</a>
+        <a href="https://chrispecmusic.com/">chrispecmusic.com</a>
+      </div>
+      <p class="foot__legal">Decent Sampler and Kontakt belong to their owners, who didn't make or endorse this instrument.</p>
     </div>
   </footer>
 </body>
